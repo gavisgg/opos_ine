@@ -5,7 +5,8 @@ Aplicación web estática para preparar el ingreso en el Cuerpo Superior de Esta
 ## Qué incluye
 
 - **Simulacros** del primer, segundo y cuarto ejercicio, con un examen real o con preguntas al azar que respetan el reparto por bloques. Hay fase de elección, cronómetro por pregunta y cronómetro total.
-- **Práctica por bloques** del temario, pregunta a pregunta.
+- **Práctica por bloques y temas** del programa, pregunta a pregunta. Cada pregunta indica su tema.
+- **Estadísticas por temas** (`estadisticas.html`): temas más preguntados por año y ejercicio, prioridades de estudio y preguntas que podrías responder con lo que ya sabes.
 - **Filtro por años**, uno o varios, que se aplica a los simulacros y a la práctica.
 - **PDF** de los enunciados oficiales y de las soluciones.
 
@@ -15,7 +16,7 @@ Aplicación web estática para preparar el ingreso en el Cuerpo Superior de Esta
 | Segundo | 2014-2016, 2018, 2019 y 2023-2026 |
 | Cuarto | 2017 y 2023-2026 |
 
-Las soluciones **no son oficiales**. Las preguntas que ya no corresponden al temario actual están en el bloque «Fuera del temario vigente» y no salen en los simulacros al azar.
+Las soluciones **no son oficiales**. Las preguntas que ya no corresponden al temario actual están en el bloque «Fuera del temario de este ejercicio» y no salen en los simulacros al azar.
 
 ## Verla en local
 
@@ -34,6 +35,8 @@ En el repositorio: *Settings → Pages → Deploy from a branch*, rama `main`, c
 | Carpeta | Contenido |
 |---|---|
 | `contenido/` | Fuente de enunciados y soluciones, un fichero `AAAA-E.md` por examen |
+| `contenido/temario.txt` | Programa oficial (BOE-A-2025-26900), con un código por tema |
+| `contenido/clasificacion.txt` | Tema de cada pregunta: primero el principal, después los secundarios |
 | `contenido/figuras/` | Figuras en TikZ |
 | `exámenes/<año>/<ejercicio>/` | PDF en `enunciados/` y `soluciones/` |
 | `app/` | Código, datos e imágenes de la aplicación |
@@ -46,7 +49,7 @@ pip install pymupdf pillow
 python scripts/construir.py 2026-1
 ```
 
-Sin argumentos se regenera todo. Con `--sin-pdf` se actualizan solo los datos de la aplicación. Para los PDF hace falta una distribución de LaTeX con `pdflatex`. El formato de los ficheros está descrito al principio de `scripts/construir.py`.
+Sin argumentos se regenera todo. Con `--sin-pdf` se actualizan solo los datos de la aplicación. Para los PDF hace falta una distribución de LaTeX con `pdflatex`. Si cambias el tema principal de una pregunta, su bloque en `contenido/AAAA-E.md` debe coincidir; el script avisa si no. El formato de los ficheros está descrito al principio de `scripts/construir.py`.
 
 ## Fuente
 

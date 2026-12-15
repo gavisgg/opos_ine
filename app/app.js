@@ -1,28 +1,14 @@
 "use strict";
 
 /* ------------------------------------------------------------------ datos */
-const MIN = 60000;
-const EJ = {
-  1: { nombre: "Primer ejercicio", carpeta: "primer ejercicio", total: 125, eleccion: 5, elegir: 25, de: 30, unidad: 5, sing: "pregunta", plur: "preguntas" },
-  2: { nombre: "Segundo ejercicio", carpeta: "segundo ejercicio", total: 100, eleccion: 2, elegir: 4, de: 8, unidad: 25, sing: "cuestión", plur: "cuestiones" },
-  4: { nombre: "Cuarto ejercicio", carpeta: "cuarto ejercicio", total: 100, eleccion: 2, elegir: 4, de: 8, unidad: 25, sing: "cuestión", plur: "cuestiones" },
-};
-/* Bloque de cada pregunta, en el orden de los exámenes recientes (2024 a 2026). */
-const PATRON = {
-  1: [["I", 8], ["II", 8], ["III", 2], ["IV", 4], ["V", 5], ["VI", 3]].flatMap(([b, n]) => Array(n).fill(b)),
-  2: ["I", "II", "III", "V", "IV", "I", "II", "IV"],
-  4: ["I", "II", "IV", "II", "II", "I", "IV", "III"],
-};
 const CLAVE = "opos-ine-sesion", CLAVE_ANIOS = "opos-ine-anios";
 
 const app = document.getElementById("app");
-let indice = null;
 const banco = new Map();          // id de pregunta -> pregunta completa
 const cargados = new Map();       // id de examen -> promesa
 let S = null;                     // sesión en curso
 let ultimo = 0, guardado = 0;
 
-const $ = (sel, raiz = document) => raiz.querySelector(sel);
 const examen = (id) => indice.examenes.find((e) => e.id === id);
 const bloque = (ej, b) => (b === "X" ? "" : `Bloque ${b}. `) + indice.bloques[ej][b];
 const cap = (t) => t[0].toUpperCase() + t.slice(1);
@@ -45,6 +31,23 @@ function deBloque(ej, b) {
   return examenesDe(ej)
     .flatMap((e) => e.preguntas.filter((p) => p.bloque === b).map((p) => p.id));
 }
+
+/** Las de un bloque que tratan un tema; sin tema, todas. */
+function deTema(ej, b, tema) {
+  const ids = deBloque(ej, b);
+  return tema ? ids.filter((id) => ficha.get(id).temas.includes(tema)) : ids;
+}
+
+/** Temas presentes en un bloque, en el orden del programa. */
+function temasDe(ej, b) {
+  const hay = new Set(deBloque(ej, b).flatMap((id) => ficha.get(id).temas));
+  return [...temario.keys()].filter((t) => hay.has(t));
+}
+
+const lineaTemas = (id, ej) => {
+  const [uno, ...mas] = ficha.get(id).temas;
+  return `<p class="tema"><strong>${nombreTema(uno, ej)}</strong>${mas.length ? `<span>También: ${mas.map((t) => nombreTema(t, ej).replace(/^Tema /, "")).join("; ")}</span>` : ""}</p>`;
+};
 
 /** Sorteo con el reparto por bloques. Los huecos de un bloque sin preguntas suficientes
     se cubren con otros bloques del temario. `ids` es null si ni así se completa. */
@@ -116,12 +119,11 @@ function sesionGuardada() {
 }
 
 /* ------------------------------------------------------------------- inicio */
-const opciones = { ejSim: 1, origen: "anio", anio: {}, elegir: {}, ejPrac: 1, bloque: {}, n: {} };
+const opciones = { ejSim: 1, origen: "anio", anio: {}, elegir: {}, ejPrac: 1, bloque: {}, tema: {}, n: {} };
 
 let filtro = [];                   // años elegidos; vacío = todos
 try { filtro = (JSON.parse(localStorage.getItem(CLAVE_ANIOS)) ?? []).map(Number); } catch { /* sin almacenamiento */ }
 
-const enumerar = (l) => l.length < 2 ? l.join("") : `${l.slice(0, -1).join(", ")} y ${l.at(-1)}`;
 const textoAnios = () => filtro.length ? " de " + enumerar(filtro) : "";
 
 function filtroAnios() {
@@ -153,6 +155,7 @@ function inicio() {
   const pend = sesionGuardada();
   app.innerHTML = `
   <header class="portada">
+    <nav class="menu" aria-label="Páginas"><a href="index.html" aria-current="page">Ejercicios</a><a href="estadisticas.html">Estadísticas por temas</a></nav>
     <h1>Cuerpo Superior de Estadísticos del Estado</h1>
     <p>Exámenes del INE resueltos, de ${Math.min(...indice.examenes.map((e) => e.anio))} a ${Math.max(...indice.examenes.map((e) => e.anio))}. Especialidad Estadística-Ciencia de Datos.</p>
   </header>
@@ -253,20 +256,23 @@ function formPractica() {
   const f = $("#prac"), o = opciones, ej = o.ejPrac, E = EJ[ej];
   const bloques = Object.keys(indice.bloques[ej]).filter((b) => deBloque(ej, b).length);
   if (!bloques.length) {
-    f.innerHTML = `<h2>Práctica por bloques</h2>${selectorEjercicio("ejPrac", ej)}
+    f.innerHTML = `<h2>Práctica por bloques y temas</h2>${selectorEjercicio("ejPrac", ej)}
       <p class="aviso">No hay ${E.nombre.toLowerCase()} publicado${textoAnios()}. Elige otro ejercicio o añade años.</p>`;
     f.oninput = (ev) => { o.ejPrac = Number(ev.target.value); formPractica(); $("#prac [name=ejPrac]:checked").focus(); };
     f.onsubmit = (ev) => ev.preventDefault();
     return;
   }
   const b = bloques.includes(o.bloque[ej]) ? o.bloque[ej] : bloques[0];
-  const max = deBloque(ej, b).length;
+  const temas = temasDe(ej, b), tema = temas.includes(o.tema[ej]) ? o.tema[ej] : "";
+  const max = deTema(ej, b, tema).length;
   const n = Math.max(1, Math.min(max, o.n[ej] ?? (ej === 1 ? 5 : 1)));
   f.innerHTML = `
-    <h2>Práctica por bloques</h2>
+    <h2>Práctica por bloques y temas</h2>
     ${selectorEjercicio("ejPrac", ej)}
     <label class="campo">Bloque <select name="bloque">${bloques.map((x) =>
       `<option value="${x}" ${x === b ? "selected" : ""}>${bloque(ej, x)} (${deBloque(ej, x).length})</option>`).join("")}</select></label>
+    <label class="campo">Tema <select name="tema"><option value="">Todos los del bloque</option>${temas.map((x) =>
+      `<option value="${x}" ${x === tema ? "selected" : ""}>${x[0] === "X" ? "" : (x[0] === (ej === 4 ? "E" : "C") ? "" : x[0] === "E" ? "Específico " : "Común ") + numTema(x) + ". "}${temario.get(x).nombre} (${deTema(ej, b, x).length})</option>`).join("")}</select></label>
     <label class="campo">Número de ${E.plur} <input type="number" name="n" min="1" max="${max}" value="${n}" required></label>
     <dl class="resumen">
       <div><dt>Duración</dt><dd><span id="durPrac">${n * E.unidad}</span> min</dd></div>
@@ -278,7 +284,8 @@ function formPractica() {
     const t = ev.target;
     if (t.name === "n") { if (t.checkValidity()) { o.n[ej] = Number(t.value); $("#durPrac").textContent = t.value * E.unidad; } return; }
     if (t.name === "ejPrac") o.ejPrac = Number(t.value);
-    if (t.name === "bloque") o.bloque[ej] = t.value;
+    if (t.name === "bloque") { o.bloque[ej] = t.value; o.tema[ej] = ""; }
+    if (t.name === "tema") o.tema[ej] = t.value;
     formPractica();
     const foco = $(t.type === "radio" ? `#prac [name=${t.name}]:checked` : `#prac [name=${t.name}]`);
     if (foco) foco.focus();
@@ -286,9 +293,9 @@ function formPractica() {
   f.onsubmit = (ev) => {
     ev.preventDefault();
     const num = Number(f.elements.n.value);
-    const ids = barajar(deBloque(ej, b)).slice(0, num);
+    const ids = barajar(deTema(ej, b, tema)).slice(0, num);
     lanzar({
-      modo: "prac", ej, titulo: `Práctica, ${E.nombre.toLowerCase()}, ${bloque(ej, b)}${filtro.length ? ", exámenes" + textoAnios() : ""}`, ids, elegir: num, fase: "resolver",
+      modo: "prac", ej, titulo: `Práctica, ${E.nombre.toLowerCase()}, ${tema ? nombreTema(tema, ej) : bloque(ej, b)}${filtro.length ? ", exámenes" + textoAnios() : ""}`, ids, elegir: num, fase: "resolver",
       sel: ids, total: num * E.unidad * MIN, porEj: E.unidad * MIN, i: 0, usados: [0], vistas: [], abierta: false,
     });
   };
@@ -370,6 +377,7 @@ function vistaEleccion() {
     <ol class="hoja">${S.ids.map((id, k) => `
       <li class="enunciado" data-id="${id}">
         <label class="marca"><input type="checkbox" value="${id}" ${S.sel.includes(id) ? "checked" : ""}><span>${cap(E.sing)} ${k + 1}</span></label>
+        ${lineaTemas(id, S.ej)}
         <div class="texto">${banco.get(id).enunciado}</div>
       </li>`).join("")}</ol>
   </main>`);
@@ -430,6 +438,7 @@ function vistaResolver(mensaje) {
     ${mensaje ? `<p class="aviso" role="status">${mensaje}</p>` : ""}
     <article class="enunciado suelto">
       <p class="origen">${num}${origen(id)}</p>
+      ${lineaTemas(id, S.ej)}
       <div class="texto">${p.enunciado}</div>
     </article>
     <section id="solucion" class="solucion" hidden></section>
@@ -488,7 +497,7 @@ function vistaFin() {
     <div class="repaso">${S.sel.map((id, k) => {
       const p = banco.get(id);
       return `<details data-id="${id}"><summary>
-        <span class="num">${k + 1}</span><span class="tit">${p.titulo}<small>${origen(id)}. ${bloque(S.ej, p.bloque)}${S.vistas[k] ? ". Consultaste la solución" : ""}</small></span>
+        <span class="num">${k + 1}</span><span class="tit">${p.titulo}<small>${origen(id)}. ${nombreTema(ficha.get(id).temas[0], S.ej)}${S.vistas[k] ? ". Consultaste la solución" : ""}</small></span>
         <span class="dur ${S.usados[k] > S.porEj ? "mal" : ""}">${reloj(S.usados[k])}</span></summary><div class="dentro"></div></details>`;
     }).join("")}</div>
   </main>`);
@@ -506,9 +515,21 @@ function vistaFin() {
 setInterval(latido, 250);
 addEventListener("pagehide", () => { if (S) guardar(); });
 
-fetch("app/datos/indice.json")
-  .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
-  .then((d) => { indice = d; inicio(); })
-  .catch(() => {
-    app.innerHTML = `<p class="cargando">No se han podido cargar los exámenes. Si has abierto el archivo directamente desde el disco, sirve la carpeta con <code>python -m http.server</code> y entra en <code>http://localhost:8000</code>.</p>`;
-  });
+/** Enlaces desde las estadísticas: index.html?ej=1&tema=C-II-5&anios=2023,2024 */
+function aplicarEnlace() {
+  const q = new URLSearchParams(location.search), ej = Number(q.get("ej")), tema = q.get("tema");
+  if (!EJ[ej] || !temario.has(tema)) return false;
+  filtro = (q.get("anios") ?? "").split(",").map(Number).filter((a) => anios().includes(a));
+  if (filtro.length === anios().length) filtro = [];
+  const ids = examenesDe(ej).flatMap((e) => e.preguntas).filter((p) => p.temas.includes(tema));
+  const b = (ids.find((p) => p.temas[0] === tema) ?? ids[0])?.bloque;
+  if (b) Object.assign(opciones, { ejPrac: ej, bloque: { [ej]: b }, tema: { [ej]: tema }, n: { [ej]: ej === 1 ? 5 : 1 } });
+  history.replaceState(null, "", location.pathname);
+  return true;
+}
+
+cargarIndice().then(() => {
+  const enlace = aplicarEnlace();
+  inicio();
+  if (enlace) $("#prac").scrollIntoView({ block: "center" });
+}, () => { app.innerHTML = ERROR_CARGA; });

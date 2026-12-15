@@ -10,6 +10,9 @@ Formato de contenido/AAAA-E.md (E = 1, 2 o 4):
     ---
     solución
 
+El bloque debe coincidir con el del tema principal de la pregunta, que está en
+contenido/clasificacion.txt. El programa oficial está en contenido/temario.txt.
+
 Marcado admitido: párrafos, **negrita**, *cursiva*, `código`, listas (- y 1.),
 tablas con |, bloques ```, fórmulas $...$ y $$...$$, e imágenes
 ![pie](fig:nombre)  -> contenido/figuras/nombre.tex (TikZ)
@@ -35,11 +38,32 @@ TMP = RAIZ / ".build"
 NOMBRE = {1: "primer ejercicio", 2: "segundo ejercicio", 4: "cuarto ejercicio"}
 BLOQUES = {
     1: {"I": "Producción estadística oficial", "II": "Inferencia y modelización", "III": "Almacenamiento y modelos de datos",
-        "IV": "Cuentas nacionales", "V": "Demografía", "VI": "Derecho", "X": "Fuera del temario vigente"},
+        "IV": "Cuentas nacionales", "V": "Demografía", "VI": "Derecho", "X": "Fuera del temario de este ejercicio"},
     4: {"I": "Producción estadística: métodos avanzados", "II": "Inferencia y modelización", "III": "Almacenamiento y modelos de datos",
-        "IV": "Procesamiento de datos", "X": "Fuera del temario vigente"},
+        "IV": "Procesamiento de datos", "X": "Fuera del temario de este ejercicio"},
 }
 BLOQUES[2] = {k: v for k, v in BLOQUES[1].items() if k != "VI"}
+
+
+def filas(nombre):
+    """Líneas «a | b | c» de un fichero de contenido/, sin comentarios."""
+    return [[c.strip() for c in l.split("|", 2)] for l in (CONT / nombre).read_text(encoding="utf8").splitlines() if l.strip() and l[0] != "#"]
+
+
+TEMARIO = {c: {"id": c, "nombre": n, "texto": t} for c, n, t in filas("temario.txt")}
+TEMAS = {q: c.split() for q, c, _ in filas("clasificacion.txt")}
+
+
+def bloque_de(tema, e):
+    """Bloque que corresponde a un tema en el ejercicio e; X si hoy no entra en él."""
+    parte, b = tema.split("-")[:2]
+    return b if parte == ("E" if e == 4 else "C") else "X"
+
+
+def rotulo(tema):
+    parte, b, *n = tema.split("-")
+    nombre = TEMARIO[tema]["nombre"]
+    return nombre if parte == "X" else f"{'Temario específico, tema' if parte == 'E' else 'Tema'} {b}.{n[0]}. {nombre}"
 
 
 # ---------------------------------------------------------------- análisis
@@ -463,6 +487,8 @@ def construir(ident, con_pdf):
     titulo = f"{NOMBRE[e].capitalize()} — {anio}"
     for p in preguntas:
         assert p["bloque"] in BLOQUES[e], (ident, p["n"], p["bloque"])
+        temas = TEMAS[f"{ident}-{p['n']}"]
+        assert all(x in TEMARIO for x in temas) and bloque_de(temas[0], e) == p["bloque"], (ident, p["n"], p["bloque"], temas)
         assert any(x.strip() for x in p["partes"][1]), f"{ident} {p['n']} sin solución"
         ctx["alto"] = 0.6 if p["n"] == 1 else 0.8
         enun = bloques(p["partes"][0])
@@ -474,7 +500,7 @@ def construir(ident, con_pdf):
             etiqueta = "Cuestión" if e != 1 else "Pregunta"
             b = BLOQUES[e][p["bloque"]]
             tex.append(("\\clearpage" if p["recorte"] and p["n"] > 1 else "\\needspace{12\\baselineskip}") + "\\section*{%s %d. %s}\\addcontentsline{toc}{section}{%s %d. %s}\n{\\small\\color{azul!80!black}%s}\\par\n\\begin{enunciado}\n%s\\end{enunciado}\n\\textbf{\\color{azul}Solución.} %s\n" % (
-                etiqueta, p["n"], t_inline(p["titulo"]), etiqueta, p["n"], t_inline(p["titulo"]), t_inline(b if p["bloque"] == "X" else f"Bloque {p['bloque']}: {b}"), t(enun, ctx), t(sol, ctx)))
+                etiqueta, p["n"], t_inline(p["titulo"]), etiqueta, p["n"], t_inline(p["titulo"]), t_inline((b if p["bloque"] == "X" else f"Bloque {p['bloque']}: {b}") + ". " + rotulo(temas[0])), t(enun, ctx), t(sol, ctx)))
     esperado = list(range(1, len(preguntas) + 1))
     assert [p["n"] for p in preguntas] == esperado, (ident, [p["n"] for p in preguntas])
     DATOS.mkdir(parents=True, exist_ok=True)
@@ -493,8 +519,8 @@ def indice():
     ex = []
     for f in sorted(DATOS.glob("????-?.json"), reverse=True):
         d = json.loads(f.read_text(encoding="utf8"))
-        ex.append({"id": f.stem, "anio": d["anio"], "ejercicio": d["ejercicio"], "preguntas": [{"id": p["id"], "n": p["n"], "bloque": p["bloque"], "titulo": p["titulo"]} for p in d["preguntas"]]})
-    (DATOS / "indice.json").write_text(json.dumps({"bloques": BLOQUES, "examenes": ex}, ensure_ascii=False), encoding="utf8")
+        ex.append({"id": f.stem, "anio": d["anio"], "ejercicio": d["ejercicio"], "preguntas": [{"id": p["id"], "n": p["n"], "bloque": p["bloque"], "titulo": p["titulo"], "temas": TEMAS[p["id"]]} for p in d["preguntas"]]})
+    (DATOS / "indice.json").write_text(json.dumps({"bloques": BLOQUES, "temario": list(TEMARIO.values()), "examenes": ex}, ensure_ascii=False), encoding="utf8")
 
 
 if __name__ == "__main__":

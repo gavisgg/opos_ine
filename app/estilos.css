@@ -172,9 +172,19 @@ figcaption { margin-top: .5rem; text-align: center; color: var(--tenue); font-si
 .repaso small { display: block; color: var(--tenue); font-size: .88rem; }
 .repaso .dur { font-variant-numeric: tabular-nums; }
 
+/* Menú entre páginas y tema de cada pregunta */
+.menu { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; margin: -1.5rem 0 1.75rem; }
+.menu a { padding: .4rem 0; text-decoration: none; border-bottom: 2px solid transparent; }
+.menu a:hover { border-color: var(--linea); }
+.menu a[aria-current] { color: var(--tinta); font-weight: 600; border-color: var(--azul); }
+.tema { margin: .35rem 0 .75rem; font-size: .92rem; color: var(--azul); }
+.tema strong { font-weight: 600; }
+.tema span { display: block; color: var(--tenue); }
+
 @media (max-width: 40rem) {
   body { font-size: 16px; }
   .portada { padding-top: 1.75rem; }
+  .menu { margin-top: -.75rem; }
   h1 { font-size: 1.6rem; }
   .modo, .enunciado { padding-left: 1rem; padding-right: 1rem; }
   .barra > .ancho { gap: .4rem 1.1rem; }
