@@ -1,0 +1,552 @@
+# Tema de cada pregunta. El primero es el principal; los demás, otros temas que también toca.
+# El nombre del final es solo orientativo. Los códigos están en temario.txt.
+2026-4-1 | E-I-5 C-I-5 | Muestreo en dos fases con probabilidades proporcionales al tamaño
+2026-4-2 | E-II-14 E-II-12 | Clasificación multiclase con SVM de núcleo radial
+2026-4-3 | E-IV-12 | Simulación de Montecarlo y muestreo de importancia
+2026-4-4 | E-II-4 E-II-5 | Modelos de recuento: sobredispersión y exceso de ceros
+2026-4-5 | E-II-11 | Índice de Moran y modelo de covarianza espacial
+2026-4-6 | E-I-9 E-I-4 | Postestratificación, calibración y estimador de regresión
+2026-4-7 | E-IV-2 E-IV-1 | Media y varianza en una sola pasada y en paralelo
+2026-4-8 | E-III-9 | Esquema XSD y transformación XSLT
+2026-2-1 | C-I-8 C-I-13 C-I-11 | Encuesta a empresas: recogida, enlace de registros y control del secreto
+2026-2-2 | C-II-3 C-II-4 C-II-5 C-II-6 | Estimación, contraste e intervalo en la exponencial
+2026-2-3 | C-III-1 | Coma flotante y complemento a dos
+2026-2-4 | C-V-3 C-V-2 | Indicadores de natalidad, fecundidad y mortalidad infantil
+2026-2-5 | C-IV-4 | Tabla de destino incompleta
+2026-2-6 | C-I-10 | Estimación con falta de respuesta
+2026-2-7 | C-II-10 C-II-8 | Regresión con variable cualitativa y extensión a GLM
+2026-2-8 | C-IV-3 | Cuentas de los sectores institucionales
+2026-1-1 | C-I-2 C-I-1 | Muestreo probabilístico y diseño muestral
+2026-1-2 | C-I-3 | Tamaño muestral para una proporción
+2026-1-3 | C-I-7 | Muestreo por conglomerados y correlación intraclase
+2026-1-4 | C-I-5 | Probabilidades proporcionales al tamaño
+2026-1-5 | C-I-11 | Riesgo de identificación y utilidad
+2026-1-6 | C-I-8 | Paradatos
+2026-1-7 | C-I-15 C-I-14 | Flujo de datos y metadatos: GSBPM y GSIM
+2026-1-8 | C-I-9 | Verdadero o falso: depuración e imputación
+2026-1-9 | C-II-1 | Distribuciones de la media, T y cociente de varianzas
+2026-1-10 | C-II-3 C-II-4 | Estimación del tiempo medio exponencial
+2026-1-11 | C-II-5 | Tamaño, error de tipo II y potencia (Bernoulli)
+2026-1-12 | C-II-6 | Cantidad pivotal para la uniforme
+2026-1-13 | C-II-8 | Estudio experimental frente a observacional
+2026-1-14 | C-II-8 | Esperanza y varianza condicionadas
+2026-1-15 | C-II-9 | Ecuaciones normales y unicidad
+2026-1-16 | C-II-10 | Intervalo para la media frente a intervalo de predicción
+2026-1-17 | C-III-2 C-III-1 | Clasificación de la memoria según el acceso
+2026-1-18 | C-III-3 | Núcleo de un sistema operativo
+2026-1-19 | C-IV-3 | Efectos del IVA y del IRPF en el ahorro de los hogares
+2026-1-20 | C-IV-6 | Verdadero o falso: cuentas trimestrales
+2026-1-21 | C-IV-2 C-IV-3 | Registro de flujos en el SEC 2010
+2026-1-22 | C-IV-2 C-IV-5 | Empleo equivalente a tiempo completo y productividad
+2026-1-23 | C-V-1 | Diagrama de Lexis: líneas y tipos de análisis
+2026-1-24 | C-V-2 | Completar una tabla de mortalidad
+2026-1-25 | C-V-3 | Natalidad, fecundidad y edad media al primer hijo
+2026-1-26 | C-V-4 C-V-5 | Saldo migratorio y tasa de migración neta
+2026-1-27 | C-V-5 | Indicadores de estructura por procedencia
+2026-1-28 | C-VI-11 | Consejo de Empadronamiento
+2026-1-29 | C-VI-14 | Esquema Nacional de Seguridad en la estadística oficial
+2026-1-30 | C-VI-5 | Terminación del procedimiento administrativo
+2025-4-1 | E-I-1 | Muestreo bietápico: probabilidades, asignación óptima y tamaño desconocido
+2025-4-2 | E-I-6 E-I-2 E-I-11 | Muestreo en ocasiones sucesivas, panel rotante y usabilidad
+2025-4-3 | E-II-2 E-II-3 E-II-4 | Modelos lineales generalizados: logística, multinomial y Poisson
+2025-4-4 | E-II-14 | Red neuronal profunda: arquitectura, parámetros y retropropagación
+2025-4-5 | E-II-16 | Componentes principales
+2025-4-6 | E-IV-12 E-IV-2 | Simulación de la mediana de una Weibull
+2025-4-7 | E-III-4 E-III-6 | Base de datos de investigación: modelo E-R y consultas SQL
+2025-4-8 | E-III-9 | Esquema XSD, XPath y documento XML
+2025-2-1 | C-I-4 C-I-3 C-I-6 | Varianza del estimador con una población ordenada: MAS, estratificado y sistemático
+2025-2-2 | C-II-5 C-II-3 | Razón de verosimilitudes para la duración de bombillas
+2025-2-3 | C-III-1 | Complemento a dos y coma flotante de 32 bits
+2025-2-4 | C-V-3 | Indicadores de natalidad, fecundidad y reproducción
+2025-2-5 | C-IV-3 C-IV-5 | VAB de la industria, cuenta de bienes y servicios y productividad
+2025-2-6 | C-I-7 | Muestreo de conglomerados: usuarios de un carril bici
+2025-2-7 | C-II-8 C-II-9 | Interpretación de modelos de regresión y exogeneidad
+2025-2-8 | C-IV-3 | Saldos del total de la economía y tasa de ahorro nacional
+2025-1-1 | C-I-2 C-I-3 | Estimador de Horvitz-Thompson
+2025-1-2 | C-I-3 C-I-2 | Efecto de diseño: Bernoulli frente a m.a.s.
+2025-1-3 | C-I-5 C-I-4 | Selección sistemática proporcional al tamaño
+2025-1-4 | C-I-7 | Razones para el muestreo por conglomerados
+2025-1-5 | C-I-10 | Mecanismos de falta de respuesta: MCAR, MAR y NMAR
+2025-1-6 | C-I-14 C-I-8 | Fase 4 del GSBPM: Recoger
+2025-1-7 | C-I-15 | SDMX, DDI y GSIM
+2025-1-8 | C-I-16 | Indicadores de calidad
+2025-1-9 | C-II-1 | Reservas en un restaurante
+2025-1-10 | C-II-4 | Insesgadez y consistencia de un estimador
+2025-1-11 | C-II-3 | Método de los momentos
+2025-1-12 | C-II-5 | Errores de tipo I y II
+2025-1-13 | C-II-5 | Contraste de medias con hipótesis simples
+2025-1-14 | C-II-8 | Ley de las esperanzas iteradas
+2025-1-15 | C-II-9 | Efecto de incluir nuevas variables
+2025-1-16 | C-II-9 | Dimensiones e insesgadez de MCO
+2025-1-17 | C-III-1 | ASCII y Unicode
+2025-1-18 | C-III-4 E-III-1 | Modelos relacional, en red y jerárquico
+2025-1-19 | C-IV-4 | Tabla de destino
+2025-1-20 | C-IV-2 | Producción para uso final propio
+2025-1-21 | C-IV-1 | Clasificación en sectores institucionales
+2025-1-22 | C-IV-2 C-IV-3 | Verdadero o falso: empleo, fob y consumo efectivo
+2025-1-23 | C-V-1 | Superficies en el diagrama de Lexis
+2025-1-24 | C-V-2 | La función biométrica L
+2025-1-25 | C-V-1 C-V-3 | Análisis longitudinal y transversal
+2025-1-26 | C-V-5 | Ecuación compensadora y crecimiento
+2025-1-27 | C-V-5 | Indicadores de estructura de una región
+2025-1-28 | C-VI-8 | Infracciones graves y muy graves en materia estadística
+2025-1-29 | C-VI-8 | Funciones del Consejo Superior de Estadística
+2025-1-30 | C-VI-8 | Recursos económicos del INE
+2024-4-1 | E-I-1 E-I-7 | Muestreo bietápico de centros escolares y método jackknife
+2024-4-2 | E-I-5 E-I-3 | Muestreo bifásico: estratificación, probabilidades proporcionales y razón
+2024-4-3 | E-II-2 | Modelos para respuesta binaria: MCO, logit y probit
+2024-4-4 | E-II-9 | Cadena de Markov: programa de excursiones
+2024-4-5 | E-II-12 E-II-13 E-II-15 | Proyecto de clasificación con Lasso y bosques aleatorios
+2024-4-6 | E-III-4 E-III-2 | Creación de tablas y consultas SQL de una universidad
+2024-4-7 | E-IV-12 E-II-10 | Simulación de mensajes perdidos en una instalación con tres canales
+2024-4-8 | E-IV-1 E-IV-2 | Media recortada con ordenación eficiente
+2024-2-1 | C-I-2 C-I-5 | Probabilidades de inclusión y tipo de diseño
+2024-2-2 | C-II-3 | Máxima verosimilitud con una densidad bidimensional
+2024-2-3 | C-III-1 | Representación binaria de enteros y fracciones
+2024-2-4 | C-V-2 | Completar una tabla de mortalidad
+2024-2-5 | C-IV-3 C-IV-5 | Cuadro macroeconómico, efecto de operaciones y deflactor
+2024-2-6 | C-I-6 | Descomposición de la varianza y tamaño muestral en muestreo estratificado
+2024-2-7 | C-II-9 C-II-8 | Interacción y deducción del estimador MCO
+2024-2-8 | C-IV-3 | Sucesión de cuentas del sector hogares
+2024-1-1 | C-I-2 | Probabilidades de inclusión de primer orden
+2024-1-2 | C-I-4 | Muestreo sistemático con orden o periodicidad
+2024-1-3 | C-I-5 | Muestreo de Poisson
+2024-1-4 | C-I-8 | CAWI y CATI
+2024-1-5 | C-I-9 | Depuración selectiva y automática
+2024-1-6 | C-I-11 | Control del secreto en tablas
+2024-1-7 | C-I-12 | Tipos de gráficos para la difusión
+2024-1-8 | C-I-13 | Enlace de registros: Fellegi-Sunter
+2024-1-9 | C-II-1 | Esperanza de la media muestral con y sin reemplazamiento
+2024-1-10 | C-II-2 | Suficiencia en la Bernoulli
+2024-1-11 | C-II-4 | Comparación por error cuadrático medio
+2024-1-12 | C-II-4 | Insesgadez y consistencia con componente común
+2024-1-13 | C-II-6 | Intervalo de confianza
+2024-1-14 | C-II-8 | Descomposición con esperanza condicionada
+2024-1-15 | C-II-9 | Teorema de Gauss-Markov
+2024-1-16 | C-II-10 | Contraste de significación global
+2024-1-17 | C-III-2 | Arquitectura básica del hardware
+2024-1-18 | C-III-4 | Componentes y características de un SGBD
+2024-1-19 | C-IV-2 | Medidas del insumo de trabajo
+2024-1-20 | C-IV-4 | Identidades de las tablas de origen y destino
+2024-1-21 | C-IV-3 | Distribución y utilización de la renta
+2024-1-22 | C-IV-2 C-IV-1 | Verdadero o falso: remuneración, UAE local e impuestos
+2024-1-23 | C-V-1 | Diagrama de Lexis con datos
+2024-1-24 | C-V-2 | Mortalidad infantil
+2024-1-25 | C-V-2 | Tasas-tipo y población-tipo
+2024-1-26 | C-V-4 | Estimación indirecta del saldo migratorio
+2024-1-27 | C-V-5 | Tasa de dependencia y su evolución
+2024-1-28 | C-VI-8 | Plan Estadístico Nacional
+2024-1-29 | C-VI-6 | Concepto y clases de empleados públicos
+2024-1-30 | C-VI-11 | Competencias de la Oficina del Censo Electoral
+2023-4-1 | E-I-3 | Combinación óptima de dos estimadores de razón
+2023-4-2 | E-II-13 E-II-7 E-II-8 | Interpretación bayesiana de Lasso y Ridge
+2023-4-3 | E-III-4 E-III-9 | Base de datos geográfica: XML y SQL
+2023-4-4 | E-IV-12 | Simulación de una variable exponencial
+2023-4-5 | E-I-1 E-I-3 | Muestreo bietápico de viviendas: estimador insesgado y de razón
+2023-4-6 | E-II-9 | Cadena de Markov de lluvia: estimación clásica y bayesiana
+2023-4-7 | E-III-9 E-III-7 | XML y arquitectura de una aplicación web
+2023-4-8 | E-IV-1 E-IV-2 | Mediana de una secuencia sin ordenar
+2023-2-1 | C-I-6 C-I-10 | Afijación óptima con estrato agotado y reponderación por falta de respuesta
+2023-2-2 | C-II-3 C-II-4 | Estimación bayesiana con pérdida cuadrática
+2023-2-3 | C-III-1 | Enteros de 8 bits en complemento a dos y desbordamiento
+2023-2-4 | C-IV-5 C-IV-3 | Crecimiento nominal, real y deflactor del PIB
+2023-2-5 | C-V-2 | Construcción de una tabla de mortalidad abreviada
+2023-2-6 | C-I-5 C-I-4 | Muestreo de Poisson y selección sistemática con probabilidades proporcionales al tamaño
+2023-2-7 | C-II-5 | Comparación de dos proporciones y nivel crítico
+2023-2-8 | C-IV-3 | Cuentas del resto del mundo y balanza de pagos
+2023-1-1 | C-I-1 | Errores de cobertura
+2023-1-2 | C-I-6 C-I-2 | Muestras autoponderadas
+2023-1-3 | C-I-2 C-I-3 | Efecto de diseño: con y sin reemplazamiento
+2023-1-4 | C-I-9 | Imputación por el vecino más próximo
+2023-1-5 | C-I-10 | Sesgo del estimador reponderado por falta de respuesta
+2023-1-6 | C-I-11 | Control del secreto en microdatos
+2023-1-7 | C-I-14 C-I-12 | Fase 7 del GSBPM: Difundir
+2023-1-8 | C-I-16 | Principios 11 a 15 del Código de Buenas Prácticas
+2023-1-9 | C-II-3 | Estimación bayesiana de una proporción
+2023-1-10 | C-II-1 | Densidad trivariante
+2023-1-11 | C-II-1 | Uniforme en un recinto
+2023-1-12 | C-II-1 | Suma y diferencia incorreladas
+2023-1-13 | C-II-3 | Estimación del parámetro de una exponencial
+2023-1-14 | C-III-3 | Clúster y multiprocesador
+2023-1-15 | C-III-4 | Ventajas e inconvenientes de los SGBD
+2023-1-16 | C-IV-1 | Unidades de análisis del SEC 2010
+2023-1-17 | C-IV-4 | Ajuste CIF-FOB
+2023-1-18 | C-IV-3 C-IV-1 | Renta mixta
+2023-1-19 | C-IV-6 | Cuentas trimestrales y cuentas anuales
+2023-1-20 | C-V-1 | La variable tiempo en Demografía
+2023-1-21 | C-V-3 | Descendencia final e indicador coyuntural
+2023-1-22 | C-V-6 | Método de los componentes
+2023-1-23 | C-V-2 | Interpretación de la esperanza de vida
+2023-1-24 | C-VI-3 | Organismos adscritos a la Secretaría de Estado de Economía
+2023-1-25 | C-VI-5 | Recursos administrativos
+2023-1-26 | C-VI-6 | Principios de conducta del empleado público
+2023-1-27 | C-VI-8 | Secreto estadístico y obligados
+2023-1-28 | C-VI-9 | Derechos en la Ley Orgánica 3/2018
+2023-1-29 | C-VI-11 | Obligatoriedad de la inscripción en el censo electoral
+2023-1-30 | C-VI-13 | Objetivos del Consejo de Transparencia y Buen Gobierno
+2019-2-1 | C-II-3 C-II-4 | Máxima verosimilitud y momentos en una distribución de tres puntos
+2019-2-2 | C-II-5 | Comparación de medias: muestras apareadas e independientes
+2019-2-3 | C-I-6 C-I-3 | Tamaño muestral para una proporción y afijación
+2019-2-4 | E-I-4 E-I-3 | Estimadores de razón y de regresión
+2019-2-5 | C-IV-3 | Agregados por las tres vías del PIB
+2019-2-6 | C-IV-3 C-IV-2 | Las transacciones de un hogar en la secuencia de cuentas
+2019-2-7 | X-ECT | Endogeneidad, variables instrumentales y contrastes
+2019-2-8 | X-SER | Identificación de series temporales con FAC y FAP
+2019-2-9 | C-V-2 | Casillas de una tabla de mortalidad
+2019-2-10 | C-V-4 | Indicadores de una matriz de migración
+2019-1-1 | C-II-1 | Densidad de la media de dos uniformes
+2019-1-2 | C-II-1 | Probabilidad en un recinto no acotado
+2019-1-3 | C-II-2 | Estadístico suficiente para una proporción
+2019-1-4 | C-II-3 C-II-4 | Máxima verosimilitud con espacio paramétrico restringido
+2019-1-5 | C-II-6 | Intervalo de confianza para la media exponencial
+2019-1-6 | C-I-9 | Depuración interactiva y selectiva
+2019-1-7 | C-I-2 | Sesgo de un estimador
+2019-1-8 | C-I-7 | Conglomerados frente a muestreo aleatorio simple
+2019-1-9 | E-I-9 E-I-4 | El estimador GREG como estimador calibrado
+2019-1-10 | E-I-7 | Método jackknife
+2019-1-11 | C-IV-3 | De PIB a RNB
+2019-1-12 | C-IV-2 | Operaciones no monetarias y exhaustividad
+2019-1-13 | X-ECO | Efectos de un salario mínimo
+2019-1-14 | X-ECO | Exportadores y mercado de divisas
+2019-1-15 | X-ECO | Teoría cuantitativa y monetarismo
+2019-1-16 | X-ECO | Determinantes de la productividad
+2019-1-17 | C-II-9 | Esperanza del estimador MCO
+2019-1-18 | C-II-8 | Relación cuadrática y logarítmica
+2019-1-19 | X-SER | Regresión espuria
+2019-1-20 | C-II-10 | Errores estándar robustos
+2019-1-21 | C-V-3 C-V-1 | Tasas de fecundidad con el diagrama de Lexis
+2019-1-22 | C-V-2 | Esperanza de vida a distintas edades
+2019-1-23 | C-V-4 | Tasas de migración parciales entre regiones
+2019-1-24 | C-VI-1 | Protección de los derechos fundamentales
+2019-1-25 | C-VI-8 | Principios de la recogida de datos
+2019-1-26 | E-II-20 E-II-18 | Análisis discriminante y de conglomerados
+2019-1-27 | E-I-3 | Estimador de razón y su varianza
+2019-1-28 | X-ECO | Política fiscal keynesiana
+2019-1-29 | C-II-9 | Supuesto de exogeneidad
+2019-1-30 | C-VI-5 C-VI-1 | Ley orgánica y ley ordinaria
+2018-2-1 | C-II-1 | Distribución de la diferencia de medias con varianza desconocida
+2018-2-2 | C-II-5 | Contraste chi-cuadrado de ajuste a una exponencial
+2018-2-3 | E-I-3 | Estimación de una razón y de un total por el método de la razón
+2018-2-4 | E-I-1 E-I-3 | Muestreo bietápico: estimador insesgado y de razón al tamaño
+2018-2-5 | C-IV-3 | Agregados por las tres vías del PIB
+2018-2-6 | C-IV-3 C-IV-5 | PIB, renta nacional bruta y deflactor
+2018-2-7 | X-ECT | Crimen y castigo: datos de panel y efectos fijos
+2018-2-8 | X-SER | Propiedades de un proceso MA(2)
+2018-2-9 | C-V-2 | Primeras edades de una tabla de mortalidad
+2018-2-10 | C-V-3 | Indicadores de fecundidad
+2018-1-1 | C-II-8 | Esperanza condicionada de un cuadrado
+2018-1-2 | C-II-1 | Momentos de una distribución beta
+2018-1-3 | C-II-1 | Ventas anuales y teorema central del límite
+2018-1-4 | C-II-1 | Máximo y media de una muestra de Bernoulli
+2018-1-5 | C-II-3 | Máxima verosimilitud en un espacio finito
+2018-1-6 | C-II-6 | Intervalo para la media con varianza desconocida
+2018-1-7 | C-II-5 | Error de tipo I y potencia con una Poisson
+2018-1-8 | C-II-5 | Contraste sobre la desviación típica
+2018-1-9 | E-II-18 | Salida de un clúster no jerárquico: R cuadrado
+2018-1-10 | C-II-5 | Igualdad de dos distribuciones sin normalidad
+2018-1-11 | E-II-21 | Correlación canónica
+2018-1-12 | C-I-11 | Control del secreto estadístico en tablas
+2018-1-13 | C-I-15 C-I-14 | Relación entre GSBPM y GSIM
+2018-1-14 | C-I-1 | Encuestas coyunturales y estructurales
+2018-1-15 | E-I-5 E-I-1 | Muestreo bifásico y bietápico
+2018-1-16 | C-I-6 | Afijación óptima
+2018-1-17 | E-I-9 E-I-4 | Postestratificación
+2018-1-18 | C-I-10 | Falta de respuesta y eficiencia
+2018-1-19 | C-I-3 | Corrección por población finita
+2018-1-20 | E-I-4 E-I-3 | Estimadores de razón y de regresión
+2018-1-21 | E-I-6 E-I-2 | Estimación de tasas de variación con panel
+2018-1-22 | C-IV-3 | Los tres enfoques del PIB
+2018-1-23 | C-IV-1 | Sectores institucionales y tipo de productor
+2018-1-24 | C-IV-3 | Cuenta de producción
+2018-1-25 | C-IV-7 | Cuentas satélite
+2018-1-26 | X-ECO | Renta y curva de demanda
+2018-1-27 | X-ECO | Monopolio y competencia monopolística
+2018-1-28 | X-ECO | Demanda de trabajo y demanda derivada
+2018-1-29 | C-IV-3 | Balanza de pagos y cuenta corriente
+2018-1-30 | X-ECO | Ciclo vital y renta permanente
+2018-1-31 | X-ECO | Curva IS y su pendiente
+2018-1-32 | X-ECO | Efecto expulsión
+2018-1-33 | C-II-9 | Sesgo por omisión de variables
+2018-1-34 | C-II-8 | Modelo log-lineal
+2018-1-35 | X-ECT | Mínimos cuadrados en dos etapas y endogeneidad
+2018-1-36 | X-ECT | Panel con efectos fijos de entidad y tiempo
+2018-1-37 | X-SER | Residuos con estructura MA(1) en un AR(2)
+2018-1-38 | X-SER | Estacionalidad, medias móviles y diferencias
+2018-1-39 | C-V-1 | Interpretación de un diagrama de Lexis
+2018-1-40 | C-V-2 | Esperanza de vida a la edad x
+2018-1-41 | C-V-5 | Índice de envejecimiento y tasa de dependencia
+2018-1-42 | C-V-6 | Método de las proyecciones del INE
+2018-1-43 | C-V-3 | Índice sintético de fecundidad
+2018-1-44 | C-V-2 | Mortalidad neonatal y neonatal temprana
+2018-1-45 | C-VI-1 | Competencias del Tribunal Constitucional
+2018-1-46 | C-VI-5 | Revocación de actos administrativos
+2018-1-47 | C-VI-6 | Faltas disciplinarias muy graves
+2018-1-48 | C-VI-8 | Plan Estadístico Nacional
+2018-1-49 | C-VI-8 | Cesión de datos protegidos por el secreto estadístico
+2018-1-50 | C-VI-7 | Presupuestos Generales del Estado
+2017-4-1 | C-II-6 | Intervalo de confianza para la diferencia de medias
+2017-4-2 | C-II-5 | Bondad de ajuste a una distribución de Poisson
+2017-4-3 | C-I-6 | Afijación de Neyman con un estrato exhaustivo
+2017-4-4 | C-I-7 C-I-5 | Conglomerados con probabilidades proporcionales al tamaño
+2017-4-5 | C-IV-5 | Valor añadido en volumen y deflactor implícito del PIB
+2017-4-6 | C-IV-3 | PIB, remuneración de los asalariados y renta nacional bruta
+2017-4-7 | X-ECT | Datos de panel: efecto del cinturón de seguridad
+2017-4-8 | X-ECT | Variables instrumentales: demanda de pescado
+2017-4-9 | C-V-2 | Tabla de mortalidad: edades finales
+2017-4-10 | C-V-4 | Matriz migratoria por regiones
+2017-4-11 | X-OTR | Programación en SAS
+2017-1-1 | C-II-1 | Esperanza de una transformación exponencial
+2017-1-2 | C-II-1 | Correlación de dos exponenciales
+2017-1-3 | C-II-1 | Suma de cuadrados de una Rayleigh
+2017-1-4 | C-II-1 | Distribución para la predicción de una nueva observación
+2017-1-5 | C-II-4 | Consistencia de una media ponderada
+2017-1-6 | C-II-4 | Estimador insesgado alternativo en la Poisson
+2017-1-7 | C-II-3 | Estimación en la distribución geométrica
+2017-1-8 | C-II-6 | Intervalo asintótico para la media
+2017-1-9 | C-II-5 | Efectividad de un tratamiento con datos pareados
+2017-1-10 | C-II-5 | Comparación de dos marcas de baterías
+2017-1-11 | E-II-20 E-II-18 | Análisis clúster y discriminante: ¿alternativas o complementarias?
+2017-1-12 | C-I-11 | El control del secreto como problema de optimización
+2017-1-13 | C-I-15 C-I-14 | Relación entre GSBPM y GSIM
+2017-1-14 | C-I-1 | El DIRCE
+2017-1-15 | C-I-2 | Error cuadrático medio
+2017-1-16 | C-I-1 C-I-2 | Muestreo probabilístico
+2017-1-17 | E-I-7 | Método jackknife
+2017-1-18 | C-I-7 | Correlación intraconglomerados
+2017-1-19 | E-I-8 | Estimadores directo y sintético en dominios
+2017-1-20 | E-I-9 | Ajustes por clase
+2017-1-21 | E-I-4 E-I-3 | Regresión frente a razón en muestras grandes
+2017-1-22 | X-ECO | Competencia perfecta: corto y largo plazo
+2017-1-23 | X-ECO | Regulación de un monopolio
+2017-1-24 | X-ECO | Tipos de cambio fijos puros
+2017-1-25 | X-ECO | Trampa de la liquidez
+2017-1-26 | X-ECO | Equivalencia ricardiana
+2017-1-27 | X-ECO | Función de consumo keynesiana
+2017-1-28 | X-ECO | Curva de Phillips ampliada
+2017-1-29 | X-ECO | Tasa natural de paro y NAIRU
+2017-1-30 | C-IV-3 | Cuentas corrientes y sus saldos
+2017-1-31 | C-IV-4 | Valoración en las tablas de origen y destino
+2017-1-32 | C-IV-3 | Gasto en consumo final por sectores
+2017-1-33 | C-II-8 | Interpretación en un modelo log-lineal
+2017-1-34 | C-II-9 | Omisión de una variable correlacionada negativamente
+2017-1-35 | C-II-10 | Estimador robusto a la heterocedasticidad
+2017-1-36 | X-ECT | Panel con efectos fijos temporales y transversales
+2017-1-37 | X-SER | Contraste de una serie I(2)
+2017-1-38 | X-SER | Causalidad de Granger
+2017-1-39 | C-V-2 | Reconocer la función de esperanza de vida
+2017-1-40 | C-V-2 | Tasa de mortalidad infantil neonatal
+2017-1-41 | C-V-3 | Edad media a la maternidad
+2017-1-42 | C-V-4 | Tasa de migración bruta con el extranjero
+2017-1-43 | C-V-1 C-V-2 | Diagrama de Lexis y supervivientes de una generación
+2017-1-44 | C-V-6 | Proyecciones de población del INE
+2017-1-45 | C-VI-1 | Cinco derechos fundamentales
+2017-1-46 | C-VI-2 | Funciones de las Cortes Generales
+2017-1-47 | C-VI-3 | Órganos superiores y directivos
+2017-1-48 | C-VI-8 | Datos de aportación voluntaria
+2017-1-49 | C-VI-9 | Protección de datos y fines estadísticos
+2017-1-50 | C-I-16 | Cinco principios del Código de Buenas Prácticas
+2016-2-1 | C-I-7 E-I-1 E-I-3 | Muestreo de conglomerados en una y en dos etapas
+2016-2-2 | C-IV-3 C-IV-5 | Cuentas de las Administraciones Públicas y déficit
+2016-2-3 | C-II-10 | Ecuación salarial: contrastes de restricciones y criterios de información
+2016-2-4 | C-II-4 C-II-2 C-II-6 C-II-5 | Inferencia con la distribución de Poisson
+2016-2-5 | C-V-2 | Tabla de mortalidad y esperanza de vida en buena salud (método de Sullivan)
+2016-1-1 | C-I-3 C-I-1 | Unidades vacías en la muestra
+2016-1-2 | E-I-9 E-I-4 | Postestratificación: concepto y aplicación
+2016-1-3 | E-I-4 | Estimador de regresión generalizado
+2016-1-4 | E-I-3 | Linealización del cociente
+2016-1-5 | C-I-6 | Afijación de Neyman
+2016-1-6 | E-I-1 | Estimador insesgado en un diseño bietápico
+2016-1-7 | C-I-10 E-I-9 | Sesgo cuando los que responden son una muestra aleatoria
+2016-1-8 | E-I-5 | Muestreo doble o bifásico
+2016-1-9 | C-IV-2 C-IV-3 | Cheques-comida
+2016-1-10 | C-IV-6 | Enfoques para elaborar cuentas trimestrales
+2016-1-11 | C-IV-1 | Unidad institucional
+2016-1-12 | C-IV-3 | Gasto en consumo y consumo colectivo efectivo de las AAPP
+2016-1-13 | X-ECO | Relación marginal de sustitución
+2016-1-14 | X-ECO | Productividad marginal
+2016-1-15 | X-ECO | Elección de la combinación óptima de factores
+2016-1-16 | X-ECO | El monopolista no tiene curva de oferta
+2016-1-17 | X-ECO | Equilibrio de Nash en un oligopolio
+2016-1-18 | X-ECO | Aumento del gasto público en el modelo IS-LM
+2016-1-19 | X-ECO | Implicaciones de la teoría del ciclo vital
+2016-1-20 | X-ECO | Creación de dinero bancario
+2016-1-21 | X-ECO | Instrumentos de la política monetaria
+2016-1-22 | X-ECO | ¿Los déficits presupuestarios originan déficits comerciales?
+2016-1-23 | X-ECO | Efecto desplazamiento y sus condiciones
+2016-1-24 | X-ECO | Incentivos contra la contaminación
+2016-1-25 | X-ECT | Variables instrumentales: tres problemas
+2016-1-26 | X-SER | Series temporales frente a sección cruzada
+2016-1-27 | X-SER | Correlogramas de un AR(2) estacional
+2016-1-28 | X-SER | MCO con autocorrelación
+2016-1-29 | X-ECT | Panel con variables constantes en el tiempo
+2016-1-30 | X-SER | Estacionariedad e invertibilidad de un AR(2)
+2016-1-31 | X-SER | Contraste de causalidad de Granger
+2016-1-32 | C-II-1 | Llegada de buques a una refinería
+2016-1-33 | C-II-8 | Esperanza y varianza iteradas
+2016-1-34 | C-II-5 | Bondad de ajuste a una uniforme discreta
+2016-1-35 | C-II-3 | Estimación de una proporción
+2016-1-36 | C-II-6 | Intervalo de confianza y nueva observación
+2016-1-37 | C-II-1 | Correlación en un muestreo con dos tipos
+2016-1-38 | C-II-1 C-II-5 | Distribución t en datos pareados
+2016-1-39 | C-II-5 | Contraste sobre la varianza de una normal
+2016-1-40 | E-II-19 | Modelo factorial
+2016-1-41 | E-II-20 E-II-12 | Validación cruzada en el análisis discriminante
+2016-1-42 | C-II-5 | Porcentaje de productos defectuosos
+2016-1-43 | C-II-3 | Método de los momentos en una uniforme
+2016-1-44 | C-I-14 C-I-15 | Procesos globales del GSBPM y GSIM
+2016-1-45 | C-I-10 | Tipos de no respuesta según su relación con las variables objetivo
+2016-1-46 | C-I-11 | Métodos de protección de tablas
+2016-1-47 | E-II-13 E-II-2 | Regresión logística en clasificación
+2016-1-48 | C-V-4 C-V-1 | Migraciones en el diagrama de Lexis
+2016-1-49 | C-V-2 | Estandarización de indicadores de mortalidad
+2016-1-50 | C-V-2 | Esperanza de vida en buena salud
+2016-1-51 | C-V-4 | Medición directa de la migración neta
+2016-1-52 | C-V-5 C-V-2 | Transición demográfica y epidemiológica
+2016-1-53 | C-V-5 | Dividendos demográficos
+2016-1-54 | C-V-2 | Causas de muerte en el boletín de defunción
+2016-1-55 | C-VI-1 | Valores superiores del ordenamiento jurídico
+2016-1-56 | C-VI-2 | Iniciativa legislativa
+2016-1-57 | C-VI-9 C-VI-1 | Por qué la protección de datos es ley orgánica
+2016-1-58 | C-VI-5 | Diferencia entre alzada y reposición
+2016-1-59 | C-VI-8 | Plan Estadístico Nacional y norma de aprobación
+2016-1-60 | C-VI-12 | Igualdad en los estudios y estadísticas
+2015-2-1 | C-II-6 C-II-5 C-II-1 | Intervalo y contraste para el cociente de medias de dos exponenciales
+2015-2-2 | E-I-3 E-I-9 | Estimador de razón y estimador postestratificado
+2015-2-3 | C-IV-3 | PIB, excedente, consumo efectivo y ahorro de la economía
+2015-2-4 | C-II-10 C-II-8 | Ecuación de salarios con variables ficticias e interacciones
+2015-2-5 | C-V-4 | Tabla de migración exterior
+2015-1-1 | C-II-1 | Probabilidad condicionada con densidad conjunta
+2015-1-2 | C-II-1 | Poisson condicionada a la suma
+2015-1-3 | C-II-1 | Raíces reales con un coeficiente aleatorio
+2015-1-4 | C-II-1 | Transformación de una Weibull
+2015-1-5 | C-II-1 | Simetría de la diferencia
+2015-1-6 | C-II-1 | Función generatriz de momentos de la binomial
+2015-1-7 | C-II-1 E-II-10 | Proceso de Poisson: terremotos
+2015-1-8 | C-II-3 | Método de los momentos en U(a,b)
+2015-1-9 | C-II-1 | Mínimo muestral y mediana
+2015-1-10 | C-II-5 | Comparación de dos regiones críticas
+2015-1-11 | C-II-5 | Contraste de un dado
+2015-1-12 | C-II-5 | Reparto óptimo de observaciones
+2015-1-13 | C-II-1 | Suma y diferencia de normales
+2015-1-14 | C-II-4 | Sesgo del máximo en la uniforme
+2015-1-15 | X-OTR | Curva de Lorenz de la riqueza mundial
+2015-1-16 | C-II-1 | Convergencia en probabilidad del mínimo
+2015-1-17 | C-I-3 | Varianza de la proporción muestral
+2015-1-18 | E-I-5 | Muestreo doble para estratificación
+2015-1-19 | E-I-7 | Submuestras interpenetrantes
+2015-1-20 | E-I-9 E-I-4 | GREG como estimador calibrado
+2015-1-21 | C-I-9 E-I-9 | Imputación y reponderación
+2015-1-22 | E-I-1 | Fracción de submuestreo para autoponderar
+2015-1-23 | E-I-7 E-I-1 | Conglomerados últimos
+2015-1-24 | C-I-3 E-I-6 | Varianza de la diferencia de dos medias
+2015-1-25 | C-IV-2 | Flujos y stocks
+2015-1-26 | C-IV-2 | Vivienda en propiedad y en alquiler
+2015-1-27 | C-IV-3 | RNB, renta disponible y su utilización
+2015-1-28 | C-IV-3 | Efectos del IRPF en las cuentas
+2015-1-29 | X-ECO | Por qué no se cortan las curvas de indiferencia
+2015-1-30 | X-ECO | Rendimientos marginales decrecientes
+2015-1-31 | X-ECO | Ineficiencia en la competencia monopolística
+2015-1-32 | X-ECO | Más ahorro en el modelo IS-LM
+2015-1-33 | X-ECO | Fuentes para medir el desempleo
+2015-1-34 | X-ECO | La inflación como fenómeno monetario
+2015-1-35 | X-ECO | El coeficiente de reservas como instrumento
+2015-1-36 | X-ECO | Mercado de dinero y eficacia de la política fiscal
+2015-1-37 | X-ECO | Déficit financiado con creación de dinero
+2015-1-38 | X-ECO | Política fiscal y sistema cambiario
+2015-1-39 | X-ECO | Supuestos sobre las preferencias
+2015-1-40 | X-ECO | Consumo: Keynes y Fisher
+2015-1-41 | C-II-9 | MCO, máxima verosimilitud y momentos en regresión
+2015-1-42 | C-II-9 | Supuestos para la insesgadez y la consistencia
+2015-1-43 | C-II-9 | Heterocedasticidad por tamaño conocido
+2015-1-44 | C-II-8 | Interacción con una variable binaria
+2015-1-45 | X-SER | Identificación de un proceso ARIMA
+2015-1-46 | X-SER | Procesos no lineales y metodología ARIMA
+2015-1-47 | X-SER | Regresión de una variable estacionaria sobre otra no estacionaria
+2015-1-48 | C-V-1 | Flujo de acontecimientos entre dos fechas
+2015-1-49 | C-V-2 | Probabilidades de muerte y supervivientes
+2015-1-50 | C-V-2 | Esperanza de vida a los 65 años
+2015-1-51 | C-V-4 | Medición indirecta de la migración neta
+2015-1-52 | C-V-3 | La revolución reproductiva
+2015-1-53 | C-V-7 | Proyección de hogares
+2015-1-54 | C-V-6 | Proyecciones derivadas
+2015-1-55 | C-VI-5 C-VI-1 | Diferencias entre ley orgánica y ordinaria
+2015-1-56 | C-VI-5 C-VI-3 | Normas del Gobierno con rango de ley
+2015-1-57 | C-VI-6 | Funcionarios de carrera y personal laboral
+2015-1-58 | C-VI-8 | Estadísticas de respuesta obligatoria
+2015-1-59 | C-VI-11 | Oficina del Censo Electoral
+2015-1-60 | C-VI-9 | Protección de datos y estadísticas públicas
+2014-2-1 | C-II-3 C-II-4 C-II-2 | Estimación en la distribución exponencial
+2014-2-2 | E-I-4 E-I-5 C-I-6 | Estimadores de diferencia, de regresión y muestreo doble
+2014-2-3 | C-IV-3 C-IV-5 | PIB, renta nacional y deflactor de España en 2013
+2014-2-4 | X-ECT | Curva de Phillips, método delta y autocorrelación
+2014-2-5 | C-V-4 | Tabla de migración interior femenina
+2014-1-1 | C-II-1 | Desigualdad de Chebyshev
+2014-1-2 | C-II-1 | Sobreventa de billetes
+2014-1-3 | C-II-1 | Suma de dos geométricas
+2014-1-4 | C-II-4 | Estimador insesgado de p al cuadrado
+2014-1-5 | E-II-9 | Trayectoria de una cadena de Markov
+2014-1-6 | C-II-1 | Densidad del máximo en la uniforme
+2014-1-7 | C-II-6 | Intervalo de confianza para la media de una Poisson
+2014-1-8 | C-II-1 | Log-normal de tres parámetros
+2014-1-9 | X-OTR | Lectura de una curva de Lorenz
+2014-1-10 | C-II-8 | Curva general de regresión
+2014-1-11 | E-II-19 | Autovalores en un análisis factorial
+2014-1-12 | C-II-1 | Función generatriz de la exponencial
+2014-1-13 | C-II-3 | Método de los momentos en la Pareto
+2014-1-14 | C-II-1 | Convergencia en ley a la exponencial
+2014-1-15 | C-II-3 | Máxima verosimilitud en la geométrica
+2014-1-16 | C-II-5 | Punto crítico de un test de Neyman-Pearson
+2014-1-17 | C-II-1 | Covarianza en un triángulo
+2014-1-18 | C-II-1 | Número esperado de coincidencias
+2014-1-19 | X-OTR | Tasa mensual del IPC y repercusiones
+2014-1-20 | C-I-2 C-I-3 | Efecto de diseño
+2014-1-21 | E-I-8 | Estimador compuesto en dominios
+2014-1-22 | C-I-7 C-I-3 | Número de elementos en unidades primarias
+2014-1-23 | E-I-6 E-I-2 | Panel o muestras independientes para medir cambios
+2014-1-24 | E-I-7 | Bootstrap para la varianza de un estimador
+2014-1-25 | C-I-6 | Afijación óptima con n_h mayor que N_h
+2014-1-26 | E-I-3 C-I-6 | Razón combinada y razón separada
+2014-1-27 | C-I-10 | Descomposición de la varianza con falta de respuesta
+2014-1-28 | C-I-10 E-I-9 | Consecuencias y tratamiento de la falta de respuesta
+2014-1-29 | C-IV-2 C-IV-3 | Medicamento con receta y PIB
+2014-1-30 | C-IV-6 | Cuentas anuales y trimestrales
+2014-1-31 | C-IV-2 | Producción para uso final propio
+2014-1-32 | C-IV-3 | Cuentas corrientes de los hogares y tasa de ahorro
+2014-1-33 | X-ECO | Corte del coste marginal y el coste medio
+2014-1-34 | X-ECO | Beneficios, precio y costes
+2014-1-35 | X-ECO | Precios y productividades de los factores
+2014-1-36 | X-ECO | Regulación del precio de un monopolio
+2014-1-37 | X-ECO | Discriminación de precios de segundo grado
+2014-1-38 | X-ECO | La demanda efectiva en Keynes
+2014-1-39 | X-ECO | El precio del riesgo
+2014-1-40 | X-ECO | La q de Tobin
+2014-1-41 | X-ECO | Renta permanente y demanda agregada
+2014-1-42 | X-ECO | La ecuación de cambio de Fisher
+2014-1-43 | X-ECO | Paro friccional y paro keynesiano
+2014-1-44 | X-ECO | El modelo de crecimiento de Solow
+2014-1-45 | X-ECO | Política monetaria con tipos fijos y movilidad de capitales
+2014-1-46 | X-ECO | El saldo cíclicamente ajustado
+2014-1-47 | X-ECO | Sostenibilidad de la deuda pública
+2014-1-48 | C-II-9 | Sesgo por omisión de variables
+2014-1-49 | C-II-8 | Elasticidad proporcional a la variable explicativa
+2014-1-50 | C-II-10 | Consecuencias de la heterocedasticidad
+2014-1-51 | C-II-9 | Residuos ruido blanco y autocorrelación
+2014-1-52 | X-ECT | Condiciones de una variable instrumental
+2014-1-53 | X-SER | Estacionariedad de un AR(2)
+2014-1-54 | X-SER | Contraste de integración de orden 2
+2014-1-55 | C-II-10 | El contraste de White
+2014-1-56 | C-V-1 | Flujo representado por una línea horizontal
+2014-1-57 | C-V-2 | Comparar la mortalidad de dos poblaciones
+2014-1-58 | C-V-2 | Serie de probabilidades de muerte
+2014-1-59 | C-V-3 | Tasa bruta de natalidad y tasa global de fecundidad
+2014-1-60 | C-V-4 | Migraciones y migrantes
+2014-1-61 | C-V-5 C-V-3 | Fecundidad y envejecimiento
+2014-1-62 | C-V-3 | Tasa bruta de reproducción
+2014-1-63 | C-V-6 | Proyección estocástica de población
+2014-1-64 | C-VI-1 | Derecho a participar en los asuntos públicos
+2014-1-65 | C-VI-1 | Reformas de la Constitución
+2014-1-66 | C-VI-2 | La moción de censura
+2014-1-67 | C-VI-5 | Diferencias entre ley y reglamento
+2014-1-68 | C-VI-5 | Derechos de los ciudadanos ante la Administración
+2014-1-69 | C-VI-8 | El secreto estadístico
+2014-1-70 | C-VI-9 | Cesión de datos sin consentimiento
