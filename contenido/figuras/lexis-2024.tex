@@ -1,0 +1,11 @@
+\begin{tikzpicture}[>=Stealth,font=\small,scale=1.5]
+\fill[verde!35](2,3)rectangle(3,4);
+\foreach \i in {0,...,3}\draw[gray!70](\i,0)--(\i,4);
+\foreach \i in {0,...,4}\draw[gray!70](0,\i)--(3,\i);
+\draw[gray!50](0,0)--(3,3)(1,0)--(3,2)(2,0)--(3,1)(0,1)--(3,4)(0,2)--(2,4)(0,3)--(1,4);
+\draw[thick,verde](2,3)rectangle(3,4);\draw[line width=2.5pt,rojo](0,0)--(1,0);\draw[line width=2.5pt,azul](1,2)--(1,3);
+\node[rojo,above]at(.45,0.02){a) 4.000};\node[azul,left,fill=white,inner sep=1.5pt]at(.93,2.5){b) 3.900};\node[verde!70!black]at(2.5,3.5){c) 100};
+\foreach \i/\l in {0/t,1/t{+}1,2/t{+}2,3/t{+}3}\node[below=2pt]at(\i,0){1-1-$(\l)$};
+\foreach \i in {0,...,4}\node[left]at(0,\i){\i};
+\draw[->](3,0)--(3.6,0);\draw[->](0,4)--(0,4.4)node[above]{edad exacta};
+\end{tikzpicture}

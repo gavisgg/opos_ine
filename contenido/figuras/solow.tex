@@ -1,0 +1,9 @@
+\begin{tikzpicture}[font=\small]
+\begin{axis}[width=10cm,height=7cm,axis lines=left,xmin=0,xmax=16,ymin=0,ymax=4.4,xtick={9},xticklabels={$k^*$},ytick={0.9,3},yticklabels={$i^*$,$y^*$},xlabel={$k$},clip=false,domain=0:15,samples=120]
+\addplot[azul,very thick]{sqrt(x)}node[right]{$f(k)$};
+\addplot[verde,very thick]{0.3*sqrt(x)}node[right,yshift=-3pt]{$s\,f(k)$};
+\addplot[rojo,very thick]{0.1*x}node[right,yshift=4pt]{$(n+g+\delta)k$};
+\draw[dashed,gray](axis cs:9,0)--(axis cs:9,3)--(axis cs:0,3)(axis cs:0,0.9)--(axis cs:9,0.9);
+\fill(axis cs:9,0.9)circle(2pt);
+\end{axis}
+\end{tikzpicture}

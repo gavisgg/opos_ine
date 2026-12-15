@@ -1,0 +1,9 @@
+\begin{tikzpicture}[>=Stealth,font=\small,scale=1.25]
+\foreach \i in {0,...,4}{\draw[gray](\i,0)--(\i,4);\draw[gray](0,\i)--(4,\i);}
+\foreach \i in {0,...,3}{\draw[gray!70](\i,0)--(4,4-\i);\draw[gray!70](0,\i)--(4-\i,4);}
+\draw[very thick,rojo](2,0)--(2,4);\draw[very thick,azul](0,2)--(4,2);\draw[very thick,verde](1,0)--(4,3);
+\draw[->](0,0)--(4.6,0)node[right]{tiempo};\draw[->](0,0)--(0,4.5)node[above]{edad exacta};
+\foreach \i/\l in {0/t,1/t{+}1,2/t{+}2,3/t{+}3,4/t{+}4}\node[below]at(\i,0){$\l$};
+\foreach \i in {0,...,4}\node[left]at(0,\i){\i};
+\node[rojo,above]at(2,4){momento};\node[azul,right]at(4,2){aniversario (edad exacta)};\node[verde,right]at(4,3){línea de vida (generación)};
+\end{tikzpicture}

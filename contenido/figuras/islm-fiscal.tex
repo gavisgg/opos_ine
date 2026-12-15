@@ -1,0 +1,9 @@
+\begin{tikzpicture}[>=Stealth,font=\small,scale=1.05]
+\draw[->](0,0)--(7,0)node[right]{$Y$};\draw[->](0,0)--(0,5)node[above]{$i$};
+\draw[thick,azul](0.5,4)--(4.7,.5)node[below right]{$IS_0$};\draw[thick,azul,dashed](2.5,4.4)--(6.7,.9)node[below]{$IS_1$};
+\draw[thick,rojo](.6,.6)--(6,4.2)node[right]{$LM$};
+\coordinate(a)at(2.82,2.08);\coordinate(b)at(4.12,2.95);\coordinate(c)at(5.29,2.08);
+\draw[dotted](a)--(2.82,0)node[below]{$Y_0$}(a)--(0,2.08)node[left]{$i_0$}(b)--(4.12,0)node[below]{$Y_1$}(b)--(0,2.95)node[left]{$i_1$}(a)--(c)--(5.29,0)node[below]{$Y'$};
+\fill(a)circle(2pt)node[above=3pt]{$E_0$};\fill(b)circle(2pt)node[above=3pt]{$E_1$};
+\draw[->,verde,thick](1.9,3.2)--(3.5,3.2);
+\end{tikzpicture}

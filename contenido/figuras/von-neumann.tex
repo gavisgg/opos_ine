@@ -1,0 +1,10 @@
+\begin{tikzpicture}[>=Stealth,font=\small,c/.style={draw=azul,fill=azul!8,rounded corners,align=center,minimum height=8mm}]
+\node[c,minimum width=2.4cm](uc){Unidad de control};\node[c,minimum width=2.4cm,right=3mm of uc](alu){ALU};\node[c,minimum width=5.1cm,below=3mm of uc.south west,anchor=north west](reg){Registros y caché};
+\node[draw=azul,very thick,rounded corners,fit=(uc)(alu)(reg),label={[azul]above:\textbf{CPU}},inner sep=6pt](cpu){};
+\node[c,right=1.1cm of cpu,minimum height=1.9cm,text width=3cm,fill=verde!10,draw=verde](mem){\textbf{Memoria principal}\\instrucciones y datos};
+\node[c,right=1.1cm of mem,minimum height=1.9cm,text width=2.6cm,fill=ocre!12,draw=ocre](es){\textbf{Entrada/salida}\\controladores};
+\node[c,right=8mm of es,text width=2.2cm,fill=gray!8,draw=gray](per){Periféricos, disco, red};
+\draw[<->,thick](es)--(per);
+\foreach \y/\l/\k in {-1.0/Bus de datos/rojo,-1.5/Bus de direcciones/azul,-2.0/Bus de control/verde}{\draw[line width=2pt,\k]([yshift=\y cm]cpu.south west)--([yshift=\y cm]es.south east|-cpu.south)node[right,font=\footnotesize]{\l};}
+\foreach \n in {cpu,mem,es}{\draw[<->,thick](\n.south)--([yshift=-2.0cm]\n.south|-cpu.south);}
+\end{tikzpicture}

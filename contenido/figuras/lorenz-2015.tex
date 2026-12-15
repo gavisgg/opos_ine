@@ -1,0 +1,8 @@
+\begin{tikzpicture}[font=\small]
+\begin{axis}[width=9.5cm,height=8.5cm,axis lines=left,xmin=0,xmax=100,ymin=0,ymax=100,xlabel={\% acumulado de población},ylabel={\% acumulado de riqueza},grid=major,grid style={gray!25},clip=false]
+\addplot[gray,dashed,thick]coordinates{(0,0)(100,100)};
+\addplot[azul,very thick,mark=*]coordinates{(0,0)(70.9,3)(91.9,15.5)(99.3,54.8)(100,100)};
+\node[above,rotate=43]at(axis cs:45,46){igualdad perfecta};
+\node[azul,above]at(axis cs:68,4){(71; 3)};\node[azul,left]at(axis cs:91,17){(92; 15,5)};\node[azul,left]at(axis cs:98.5,55){(99,3; 54,9)};
+\end{axis}
+\end{tikzpicture}

@@ -1,0 +1,11 @@
+\begin{tikzpicture}[>=Stealth,font=\small,c/.style={draw,azul,text=black,thick,align=left,text width=5.6cm,inner sep=4pt}]
+\node[c](a){Cuenta de \textbf{producción}\\\textcolor{rojo}{Valor añadido}};
+\node[c,below=5mm of a](b){Cuenta de \textbf{explotación}\\\textcolor{rojo}{Excedente de explotación y renta mixta}};
+\node[c,below=5mm of b](d){Cuenta de \textbf{asignación de la renta primaria}\\\textcolor{rojo}{Saldo de rentas primarias}};
+\node[c,below=5mm of d](e){Cuenta de \textbf{distribución secundaria de la renta}\\\textcolor{rojo}{Renta disponible}};
+\node[c,below=5mm of e](f){Cuenta de \textbf{utilización de la renta disponible}\\\textcolor{rojo}{Ahorro}};
+\node[c,right=10mm of e](g){Cuenta de \textbf{redistribución de la renta en especie}\\\textcolor{rojo}{Renta disponible ajustada}};
+\node[c,right=10mm of f](h){Cuenta de \textbf{utilización de la renta disponible ajustada}\\\textcolor{rojo}{Ahorro}};
+\foreach \x/\y in {a/b,b/d,d/e,e/f,g/h}\draw[->,thick](\x)--(\y);
+\draw[->,thick](e)--(g);
+\end{tikzpicture}

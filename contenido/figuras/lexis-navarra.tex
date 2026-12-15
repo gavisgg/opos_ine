@@ -1,0 +1,13 @@
+\begin{tikzpicture}[>=Stealth,font=\small,scale=1.9]
+\fill[azul!15](0,0)--(1,0)--(3,2)--(3,3)--cycle;
+\foreach \i in {0,...,3}{\draw[gray](\i,0)--(\i,3);\draw[gray](0,\i)--(3,\i);}
+\draw[gray!70](0,0)--(3,3)(1,0)--(3,2)(2,0)--(3,1)(0,1)--(2,3)(0,2)--(1,3);
+\draw[->](3,0)--(3.5,0);\draw[->](0,3)--(0,3.35)node[above]{edad exacta};
+\draw[line width=2pt,azul](0,0)--(1,0);\draw[line width=2.5pt,rojo](3,2)--(3,3)node[midway,right]{6.006};
+\foreach \i/\l in {0/2013,1/2014,2/2015,3/2016}\node[below]at(\i,0){\footnotesize 1-1-\l};
+\foreach \i in {0,...,3}\node[left]at(0,\i){\i};
+\foreach \x/\l in {.5/6.075,1.5/6.183,2.5/6.007}\node[below=12pt]at(\x,0){\footnotesize\textbf{\l} nac.};
+\node at(.5,.5)[fill=white,inner sep=1.5pt]{52};
+\node at(1.67,.33){39};\node at(1.33,.67){9};\node at(1.67,1.33){6};
+\node at(2.67,.33){14};\node at(2.33,.67){3};\node at(2.67,1.33){0};\node at(2.33,1.67){2};\node at(2.67,2.33){0};
+\end{tikzpicture}

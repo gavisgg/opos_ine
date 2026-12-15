@@ -1,0 +1,6 @@
+\begin{tikzpicture}
+\begin{axis}[width=7cm,height=4.6cm,ymin=-0.3,ymax=1,xmin=0,xmax=11,axis lines=middle,xlabel={$k$},title={Serie $Z_t$: ARMA(2,1)},ycomb,xtick={1,2,3,4,5,6,7,8,9,10},ticklabel style={font=\scriptsize}]\addplot[azul,line width=2pt]coordinates{(1,0.844) (2,0.544) (3,0.291) (4,0.128) (5,0.040) (6,0.002) (7,-0.010) (8,-0.011) (9,-0.008) (10,-0.004)};\end{axis}
+\begin{scope}[xshift=7.2cm]
+\begin{axis}[width=7cm,height=4.6cm,ymin=-0.3,ymax=1,xmin=0,xmax=11,axis lines=middle,xlabel={$k$},title={Residuos: MA(1)},ycomb,xtick={1,2,3,4,5,6,7,8,9,10},ticklabel style={font=\scriptsize}]\addplot[rojo,line width=2pt]coordinates{(1,0.441) (2,0.000) (3,0.000) (4,0.000) (5,0.000) (6,0.000) (7,0.000) (8,0.000) (9,0.000) (10,0.000)};\end{axis}
+\end{scope}
+\end{tikzpicture}

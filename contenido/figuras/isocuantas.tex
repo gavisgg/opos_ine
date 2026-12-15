@@ -1,0 +1,9 @@
+\begin{tikzpicture}[>=Stealth,font=\small]
+\begin{axis}[width=10cm,height=7.5cm,axis lines=left,xlabel={Trabajo $L$},ylabel={Capital $K$},xmin=0,xmax=10,ymin=0,ymax=10,ticks=none,clip=false]
+\foreach \q/\n in {4/1,9/2,16/3}{\addplot[azul,thick,domain=\q/9.5:10,samples=100]{\q/x};\addplot[rojo,domain=0:2*sqrt(\q)]{2*sqrt(\q)-x};}
+\addplot[verde,very thick,domain=0:4.8]{x};
+\addplot[only marks,mark=*,mark size=2pt]coordinates{(2,2)(3,3)(4,4)};
+\node[azul,right]at(axis cs:10,0.35){$Q_1$};\node[azul,right]at(axis cs:10,1){$Q_2$};\node[azul,right]at(axis cs:10,1.75){$Q_3$};
+\node[verde,right]at(axis cs:4.7,5){senda de expansión};
+\end{axis}
+\end{tikzpicture}

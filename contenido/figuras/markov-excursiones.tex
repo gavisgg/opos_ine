@@ -1,0 +1,13 @@
+\begin{tikzpicture}[>=stealth,thick,font=\small,
+ est/.style={circle,draw=azul,fill=azul!10,minimum size=1cm}]
+ \node[est] (F) at (0,0) {$F$};
+ \node[est] (N) at (4,1.5) {$N$};
+ \node[est] (I) at (4,-1.5) {$I$};
+ \draw[->] (F) to node[above,sloped]{0,4} (N);
+ \draw[->] (F) to node[below,sloped]{0,3} (I);
+ \draw[->] (N) to[bend left=25] node[right]{0,4} (I);
+ \draw[->] (I) to[bend left=25] node[left]{0,3} (N);
+ \draw[->] (F) to[loop left] node{0,3} (F);
+ \draw[->] (N) to[loop right] node{0,6} (N);
+ \draw[->] (I) to[loop right] node{0,7} (I);
+\end{tikzpicture}

@@ -1,0 +1,14 @@
+\begin{tikzpicture}[>=Stealth,font=\small,scale=1.5]
+\fill[rojo!30](1,2)rectangle(2,3);
+\fill[azul!30](1,1)--(2,1)--(3,2)--(2,2)--cycle;
+\fill[verde!35](3,0)--(4,1)--(4,2)--(3,1)--cycle;
+\fill[ocre!45](3,2)--(4,3)--(3,3)--cycle;
+\foreach \i in {0,...,5}{\draw[gray!70](\i,0)--(\i,4);}
+\foreach \i in {0,...,4}{\draw[gray!70](0,\i)--(5,\i);}
+\foreach \i in {0,1}{\draw[gray!50](\i,0)--(\i+4,4);}\draw[gray!50](2,0)--(5,3)(3,0)--(5,2)(4,0)--(5,1)(0,1)--(3,4)(0,2)--(2,4)(0,3)--(1,4);
+\draw[thick,rojo](1,2)rectangle(2,3);\draw[thick,azul](1,1)--(2,1)--(3,2)--(2,2)--cycle;\draw[thick,verde](3,0)--(4,1)--(4,2)--(3,1)--cycle;\draw[thick,ocre](3,2)--(4,3)--(3,3)--cycle;
+\node at(1.5,2.7){\textbf{a}};\node at(2,1.5){\textbf{b}};\node at(3.5,1){\textbf{c}};\node at(3.3,2.7){\textbf{d}};
+\foreach \i in {0,...,5}{\pgfmathtruncatemacro\y{2022+\i}\node[below]at(\i,0){\y};}
+\foreach \i in {0,...,4}\node[left]at(0,\i){\i};
+\draw[->](5,0)--(5.4,0);\draw[->](0,4)--(0,4.4)node[above]{edad};
+\end{tikzpicture}

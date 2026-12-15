@@ -1,0 +1,42 @@
+\begin{tikzpicture}[font=\footnotesize,
+ ent/.style={draw=azul,thick,fill=azul!8,minimum width=2.3cm,minimum height=.8cm,align=center},
+ rel/.style={draw=rojo,thick,fill=rojo!7,diamond,aspect=1.9,inner sep=1pt,align=center},
+ atr/.style={draw=black!60,ellipse,inner sep=1.2pt,minimum height=.5cm,font=\scriptsize,align=center},
+ tot/.style={double,double distance=1.4pt,thick}]
+ \node[ent] (R) at (0,0) {Researcher};
+ \node[rel] (W) at (4.6,0) {WorksOn};
+ \node[ent] (P) at (9.2,0) {Project};
+ \node[rel] (T) at (9.2,-3) {Recibe};
+ \node[ent] (F) at (9.2,-6) {Funding};
+ \draw (R)--node[above,pos=.35]{$(0,n)$}(W);
+ \draw (W)--node[above,pos=.65]{$(0,n)$}(P);
+ \draw (P)--node[right,pos=.45]{$(0,n)$}(T);
+ \draw[tot] (T)--node[right,pos=.55]{$(1,1)$}(F);
+ \node[rojo] at (4.6,-.95) {N : M};
+ \node[rojo] at (8.0,-2.4) {1 : N};
+ % Researcher
+ \node[atr] (r1) at (-1.9,1.5) {\underline{rid} (PK)};
+ \node[atr] (r2) at (.3,1.8) {rname};
+ \node[atr] (r3) at (-1.9,-1.4) {department};
+ \node[atr] (r4) at (.3,-1.6) {email};
+ \foreach \x in {r1,r2,r3,r4} \draw (R)--(\x);
+ % WorksOn
+ \node[atr] (w1) at (2.9,1.9) {\underline{rid} (PK, FK)};
+ \node[atr] (w2) at (6.2,1.9) {\underline{pid} (PK, FK)};
+ \node[atr] (w3) at (3.0,-1.9) {role};
+ \node[atr] (w4) at (5.6,-1.9) {hours\_per\_week};
+ \foreach \x in {w1,w2,w3,w4} \draw (W)--(\x);
+ % Project
+ \node[atr] (p1) at (8.6,1.9) {\underline{pid} (PK)};
+ \node[atr] (p2) at (10.7,1.9) {pname};
+ \node[atr] (p3) at (12.1,.9) {budget};
+ \node[atr] (p4) at (12.2,-.2) {start\_date};
+ \node[atr] (p5) at (11.9,-1.2) {end\_date};
+ \foreach \x in {p1,p2,p3,p4,p5} \draw (P)--(\x);
+ % Funding
+ \node[atr] (f1) at (6.6,-5) {\underline{fid} (PK)};
+ \node[atr] (f2) at (6.4,-6.4) {pid (FK)};
+ \node[atr] (f3) at (11.9,-5.2) {sponsor};
+ \node[atr] (f4) at (11.9,-6.5) {amount};
+ \foreach \x in {f1,f2,f3,f4} \draw (F)--(\x);
+\end{tikzpicture}

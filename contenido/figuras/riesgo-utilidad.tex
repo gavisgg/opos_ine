@@ -1,0 +1,8 @@
+\begin{tikzpicture}[>=Stealth,font=\small]
+\draw[->] (0,0)--(7,0) node[below left]{Utilidad $U$};\draw[->] (0,0)--(0,4.4) node[above right]{Riesgo $R$};
+\draw[very thick,azul] (0,0) to[out=12,in=245] (6,4);
+\draw[dashed,rojo] (0,1.5)--(6.6,1.5) node[above left]{$R_{\max}$};
+\fill[verde] (4.27,1.5) circle(2.5pt) node[below right]{óptimo};
+\draw[dashed,verde] (4.27,1.5)--(4.27,0) node[below]{$U^*$};
+\fill (6,4) circle(2pt) node[left=3pt]{datos originales};\fill (0,0) circle(2pt) node[below]{sin publicar};
+\end{tikzpicture}

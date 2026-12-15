@@ -1,0 +1,13 @@
+\begin{tikzpicture}[>=Stealth,font=\small,d/.style={draw=azul,fill=azul!8,rounded corners,align=center,minimum height=1.1cm,text width=3cm},m/.style={draw=ocre,fill=ocre!12,rounded corners,align=center,minimum height=1cm,text width=3.3cm}]
+\node[draw=verde,very thick,fill=verde!8,align=center,minimum width=4.6cm,minimum height=2cm,rounded corners](p){\textbf{Paso de proceso}\\(subproceso GSBPM)\\método + servicio};
+\node[d,left=1.4cm of p](i){\textbf{Datos de entrada}\\(entrada transformable)};
+\node[d,right=1.4cm of p](o){\textbf{Datos de salida}\\(salida transformada)};
+\node[m,above=1cm of p,xshift=-2.1cm](a){Diseño del proceso, método, reglas};
+\node[m,above=1cm of p,xshift=2.1cm](b){Parámetros, clasificaciones, marcos};
+\node[m,below=1cm of p,xshift=-2.1cm](c){Métricas del proceso (calidad)};
+\node[m,below=1cm of p,xshift=2.1cm](e){Metadatos de salida, registro};
+\draw[->,very thick,azul](i)--(p);\draw[->,very thick,azul](p)--(o);
+\draw[->,thick,ocre](a)--(a|-p.north);\draw[->,thick,ocre](b)--(b|-p.north);
+\draw[->,thick,ocre](c|-p.south)--(c);\draw[->,thick,ocre](e|-p.south)--(e);
+\node[azul,above=1mm of i]{flujo de datos};\node[ocre!80!black,left=2mm of a]{flujo de metadatos};
+\end{tikzpicture}
