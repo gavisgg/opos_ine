@@ -77,6 +77,12 @@ input[type=radio], input[type=checkbox] { accent-color: var(--azul); }
 /* Portada */
 .portada { max-width: 60rem; margin: 0 auto; padding: 3rem 1.25rem 1.75rem; }
 .portada p { margin: .5rem 0 0; color: var(--tenue); }
+.filtro { margin-bottom: 1.25rem; }
+.filtro h2 { margin-bottom: .5rem; }
+.filtro .nota { margin-bottom: 0; }
+.chips { display: flex; flex-wrap: wrap; gap: .5rem; }
+.chips button { padding: .35rem .85rem; font-variant-numeric: tabular-nums; }
+.chips [aria-pressed=true] { background: var(--azul); border-color: var(--azul); color: var(--sobre-azul); font-weight: 600; }
 .modos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 1.25rem; align-items: stretch; }
 .modo { display: flex; flex-direction: column; background: var(--papel); border: 1px solid var(--linea); border-radius: 8px; padding: 1.5rem; }
 .modo .resumen { margin-top: auto; }

@@ -6,6 +6,7 @@ Aplicación web estática para preparar el ingreso en el Cuerpo Superior de Esta
 
 - **Simulacros** del primer, segundo y cuarto ejercicio, con un examen real o con preguntas al azar que respetan el reparto por bloques. Hay fase de elección, cronómetro por pregunta y cronómetro total.
 - **Práctica por bloques** del temario, pregunta a pregunta.
+- **Filtro por años**, uno o varios, que se aplica a los simulacros y a la práctica.
 - **PDF** de los enunciados oficiales y de las soluciones.
 
 | Ejercicio | Años disponibles |

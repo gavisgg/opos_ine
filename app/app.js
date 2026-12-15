@@ -13,7 +13,7 @@ const PATRON = {
   2: ["I", "II", "III", "V", "IV", "I", "II", "IV"],
   4: ["I", "II", "IV", "II", "II", "I", "IV", "III"],
 };
-const CLAVE = "opos-ine-sesion";
+const CLAVE = "opos-ine-sesion", CLAVE_ANIOS = "opos-ine-anios";
 
 const app = document.getElementById("app");
 let indice = null;
@@ -37,18 +37,24 @@ function barajar(lista) {
   return a;
 }
 
-/** Preguntas de un ejercicio y un bloque, de todos los años. */
+/** Exámenes de un ejercicio dentro de los años elegidos en el filtro. */
+const examenesDe = (ej) => indice.examenes.filter((e) => e.ejercicio === ej && (!filtro.length || filtro.includes(e.anio)));
+
+/** Preguntas de un ejercicio y un bloque, de los años elegidos. */
 function deBloque(ej, b) {
-  return indice.examenes.filter((e) => e.ejercicio === ej)
+  return examenesDe(ej)
     .flatMap((e) => e.preguntas.filter((p) => p.bloque === b).map((p) => p.id));
 }
 
+/** Sorteo con el reparto por bloques. Los huecos de un bloque sin preguntas suficientes
+    se cubren con otros bloques del temario. `ids` es null si ni así se completa. */
 function examenAleatorio(ej) {
-  const reserva = {};
-  return PATRON[ej].map((b) => {
-    reserva[b] ??= barajar(deBloque(ej, b));
-    return reserva[b].pop();
-  });
+  const reserva = {}, cortos = new Set();
+  for (const b of new Set(PATRON[ej])) reserva[b] = barajar(deBloque(ej, b));
+  const ids = PATRON[ej].map((b) => reserva[b].pop() ?? (cortos.add(b), null));
+  const resto = barajar(Object.values(reserva).flat());
+  const completo = ids.map((id) => id ?? resto.pop());
+  return { ids: completo.every(Boolean) ? completo : null, cortos: [...cortos] };
 }
 
 const examenDe = (idPregunta) => idPregunta.split("-").slice(0, 2).join("-");
@@ -112,6 +118,32 @@ function sesionGuardada() {
 /* ------------------------------------------------------------------- inicio */
 const opciones = { ejSim: 1, origen: "anio", anio: {}, elegir: {}, ejPrac: 1, bloque: {}, n: {} };
 
+let filtro = [];                   // años elegidos; vacío = todos
+try { filtro = (JSON.parse(localStorage.getItem(CLAVE_ANIOS)) ?? []).map(Number); } catch { /* sin almacenamiento */ }
+
+const enumerar = (l) => l.length < 2 ? l.join("") : `${l.slice(0, -1).join(", ")} y ${l.at(-1)}`;
+const textoAnios = () => filtro.length ? " de " + enumerar(filtro) : "";
+
+function filtroAnios() {
+  const f = $("#filtro");
+  f.innerHTML = `<h2 id="tAnios">Años</h2>
+    <div class="chips" role="group" aria-labelledby="tAnios"><button type="button" data-anio="" aria-pressed="${!filtro.length}">Todos</button>${anios().map((a) =>
+      `<button type="button" data-anio="${a}" aria-pressed="${filtro.includes(a)}">${a}</button>`).join("")}</div>
+    <p class="nota">Elige uno o varios. Se aplica al simulacro y a la práctica.</p>`;
+  f.onclick = (ev) => {
+    const b = ev.target.closest("button");
+    if (!b) return;
+    const a = Number(b.dataset.anio);
+    filtro = !a ? [] : filtro.includes(a) ? filtro.filter((x) => x !== a) : [...filtro, a].sort((x, y) => x - y);
+    if (filtro.length === anios().length) filtro = [];
+    try { localStorage.setItem(CLAVE_ANIOS, JSON.stringify(filtro)); } catch { /* sin almacenamiento */ }
+    filtroAnios();
+    formSimulacro();
+    formPractica();
+    $(`[data-anio="${b.dataset.anio}"]`, f).focus();
+  };
+}
+
 function selectorEjercicio(nombre, valor) {
   return `<fieldset class="segmentos"><legend>Ejercicio</legend>${[1, 2, 4].map((e) =>
     `<label><input type="radio" name="${nombre}" value="${e}" ${e === valor ? "checked" : ""}><span>${EJ[e].nombre.split(" ")[0]}</span></label>`).join("")}</fieldset>`;
@@ -130,6 +162,7 @@ function inicio() {
       <p><strong>Tienes una sesión a medias.</strong> ${pend.titulo}. Quedan ${reloj(pend.total)}.</p>
       <div><button id="continuar" class="principal">Continuar</button> <button id="descartar">Descartar</button></div>
     </section>` : ""}
+    <section id="filtro" class="filtro"></section>
     <div class="modos">
       <form id="sim" class="modo"></form>
       <form id="prac" class="modo"></form>
@@ -143,6 +176,7 @@ function inicio() {
       <p class="nota">Las soluciones son de elaboración propia, no oficiales. El año es el que usa la web del INE para cada proceso.</p>
     </section>
   </main>`;
+  filtroAnios();
   formSimulacro();
   formPractica();
   if (pend) {
@@ -162,20 +196,29 @@ function celdaPdf(a, e) {
 
 function formSimulacro() {
   const f = $("#sim"), o = opciones, ej = o.ejSim, E = EJ[ej];
-  const disp = indice.examenes.filter((e) => e.ejercicio === ej);
+  const disp = examenesDe(ej), sorteo = examenAleatorio(ej);
+  if (!disp.length) {
+    f.innerHTML = `<h2>Simulacro</h2>${selectorEjercicio("ejSim", ej)}
+      <p class="aviso">No hay ${E.nombre.toLowerCase()} publicado${textoAnios()}. Elige otro ejercicio o añade años.</p>`;
+    f.onchange = (ev) => { o.ejSim = Number(ev.target.value); formSimulacro(); $("#sim [name=ejSim]:checked").focus(); };
+    f.onsubmit = (ev) => ev.preventDefault();
+    return;
+  }
   const id = disp.some((e) => e.id === o.anio[ej]) ? o.anio[ej] : disp[0].id;
-  o.anio[ej] = id;
-  const n = o.origen === "anio" ? examen(id).preguntas.length : E.de;
+  const modo = sorteo.ids ? o.origen : "anio";
+  const n = modo === "anio" ? examen(id).preguntas.length : E.de;
   const antiguo = n !== E.de;
   const elegir = antiguo ? Math.min(n, o.elegir[id] ?? E.elegir) : E.elegir;
   f.innerHTML = `
     <h2>Simulacro</h2>
     ${selectorEjercicio("ejSim", ej)}
     <fieldset class="lineas"><legend>Preguntas</legend>
-      <label><input type="radio" name="origen" value="anio" ${o.origen === "anio" ? "checked" : ""}> Un examen real
+      <label><input type="radio" name="origen" value="anio" ${modo === "anio" ? "checked" : ""}> Un examen real
         <select name="anio" aria-label="Año del examen">${disp.map((e) => `<option value="${e.id}" ${e.id === id ? "selected" : ""}>${e.anio}</option>`).join("")}</select></label>
-      <label><input type="radio" name="origen" value="azar" ${o.origen === "azar" ? "checked" : ""}> Al azar entre todos los años, con el reparto por bloques actual</label>
+      <label><input type="radio" name="origen" value="azar" ${modo === "azar" ? "checked" : ""} ${sorteo.ids ? "" : "disabled"}> Al azar entre ${filtro.length ? "los años elegidos" : "todos los años"}, con el reparto por bloques actual</label>
     </fieldset>
+    ${!sorteo.ids ? `<p class="nota">Para sortear preguntas hacen falta ${E.de} del temario vigente. Añade más años.</p>`
+      : modo === "azar" && sorteo.cortos.length ? `<p class="nota">En los años elegidos faltan preguntas de ${sorteo.cortos.length === 1 ? "este bloque" : "estos bloques"}: ${enumerar(sorteo.cortos)}. Se completará con otros bloques.</p>` : ""}
     ${antiguo ? `<p class="nota">Este examen es de un formato anterior, con ${cuenta(n, ej)}. Puedes ajustar cuántas resolver.</p>
       <label class="campo">Preguntas que resolverás <input type="number" name="elegir" min="1" max="${n}" value="${elegir}" required></label>` : ""}
     <dl class="resumen">
@@ -196,11 +239,11 @@ function formSimulacro() {
   };
   f.onsubmit = (ev) => {
     ev.preventDefault();
-    const azar = o.origen === "azar";
-    const ids = azar ? examenAleatorio(ej) : examen(id).preguntas.map((p) => p.id);
+    const azar = modo === "azar";
+    const ids = azar ? examenAleatorio(ej).ids : examen(id).preguntas.map((p) => p.id);
     const num = antiguo ? Number(f.elements.elegir.value) : E.elegir;
     lanzar({
-      modo: "sim", ej, titulo: `Simulacro, ${E.nombre.toLowerCase()}, ${azar ? "preguntas al azar" : "examen de " + examen(id).anio}`,
+      modo: "sim", ej, titulo: `Simulacro, ${E.nombre.toLowerCase()}, ${azar ? "preguntas al azar" + textoAnios() : "examen de " + examen(id).anio}`,
       ids, elegir: num, fase: "eleccion", sel: [], total: E.total * MIN, limite: E.eleccion * MIN,
     });
   };
@@ -209,6 +252,13 @@ function formSimulacro() {
 function formPractica() {
   const f = $("#prac"), o = opciones, ej = o.ejPrac, E = EJ[ej];
   const bloques = Object.keys(indice.bloques[ej]).filter((b) => deBloque(ej, b).length);
+  if (!bloques.length) {
+    f.innerHTML = `<h2>Práctica por bloques</h2>${selectorEjercicio("ejPrac", ej)}
+      <p class="aviso">No hay ${E.nombre.toLowerCase()} publicado${textoAnios()}. Elige otro ejercicio o añade años.</p>`;
+    f.oninput = (ev) => { o.ejPrac = Number(ev.target.value); formPractica(); $("#prac [name=ejPrac]:checked").focus(); };
+    f.onsubmit = (ev) => ev.preventDefault();
+    return;
+  }
   const b = bloques.includes(o.bloque[ej]) ? o.bloque[ej] : bloques[0];
   const max = deBloque(ej, b).length;
   const n = Math.max(1, Math.min(max, o.n[ej] ?? (ej === 1 ? 5 : 1)));
@@ -238,7 +288,7 @@ function formPractica() {
     const num = Number(f.elements.n.value);
     const ids = barajar(deBloque(ej, b)).slice(0, num);
     lanzar({
-      modo: "prac", ej, titulo: `Práctica, ${E.nombre.toLowerCase()}, ${bloque(ej, b)}`, ids, elegir: num, fase: "resolver",
+      modo: "prac", ej, titulo: `Práctica, ${E.nombre.toLowerCase()}, ${bloque(ej, b)}${filtro.length ? ", exámenes" + textoAnios() : ""}`, ids, elegir: num, fase: "resolver",
       sel: ids, total: num * E.unidad * MIN, porEj: E.unidad * MIN, i: 0, usados: [0], vistas: [], abierta: false,
     });
   };
@@ -340,7 +390,7 @@ function vistaEleccion() {
   $(".hoja").addEventListener("change", (ev) => alternar(ev.target));
   $(".hoja").addEventListener("click", (ev) => {       // clic en cualquier parte del enunciado
     if (ev.target.closest(".marca") || String(getSelection())) return;
-    const li = ev.target.closest("li");
+    const li = ev.target.closest(".enunciado");
     const c = li && $(".marca input", li);
     if (c && !c.disabled) { c.checked = !c.checked; alternar(c); }
   });
