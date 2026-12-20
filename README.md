@@ -7,6 +7,7 @@ Aplicación web estática para preparar el ingreso en el Cuerpo Superior de Esta
 - **Simulacros** del primer, segundo y cuarto ejercicio, con un examen real o con preguntas al azar que respetan el reparto por bloques. Hay fase de elección, cronómetro por pregunta y cronómetro total.
 - **Práctica por bloques y temas** del programa, pregunta a pregunta. Cada pregunta indica su tema.
 - **Estadísticas por temas** (`estadisticas.html`): temas más preguntados por año y ejercicio, prioridades de estudio y preguntas que podrías responder con lo que ya sabes.
+- **Ejercicios simulados** (`simulados.html`): ejercicios originales al estilo de los exámenes, con simulacro y práctica por bloques y temas. Hay 20 por tema del programa: 3.140 en total (59 temas del primer ejercicio, 45 del segundo y 53 del cuarto; el bloque VI del segundo, de inglés, no tiene). Los PDF de enunciados y soluciones, por bloque, están en `ejercicios_adicionales/`.
 - **Filtro por años**, uno o varios, que se aplica a los simulacros y a la práctica.
 - **PDF** de los enunciados oficiales y de las soluciones.
 
@@ -37,6 +38,7 @@ En el repositorio: *Settings → Pages → Deploy from a branch*, rama `main`, c
 | `contenido/` | Fuente de enunciados y soluciones, un fichero `AAAA-E.md` por examen |
 | `contenido/temario.txt` | Programa oficial (BOE-A-2025-26900), con un código por tema |
 | `contenido/clasificacion.txt` | Tema de cada pregunta: primero el principal, después los secundarios |
+| `contenido/adicionales/` | Ejercicios simulados, un fichero `E.TEMA.md` por ejercicio y tema. Se generan con `python scripts/construir_adicionales.py` |
 | `contenido/figuras/` | Figuras en TikZ |
 | `exámenes/<año>/<ejercicio>/` | PDF en `enunciados/` y `soluciones/` |
 | `app/` | Código, datos e imágenes de la aplicación |

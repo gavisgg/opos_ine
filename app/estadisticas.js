@@ -120,7 +120,7 @@ function armazon() {
   const op = anios().map((a) => `<option>${a}</option>`).join("");
   app.innerHTML = `
   <header class="portada">
-    <nav class="menu" aria-label="Páginas"><a href="index.html">Ejercicios</a><a href="estadisticas.html" aria-current="page">Estadísticas por temas</a></nav>
+    <nav class="menu" aria-label="Páginas"><a href="index.html">Exámenes reales</a><a href="simulados.html">Ejercicios simulados</a><a href="estadisticas.html" aria-current="page">Estadísticas por temas</a></nav>
     <h1>Estadísticas por temas</h1>
     <p>Las ${num(ficha.size)} preguntas de los exámenes, clasificadas según el programa oficial de la especialidad I (<a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-26900">BOE-A-2025-26900</a>).</p>
   </header>

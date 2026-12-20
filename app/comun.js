@@ -31,8 +31,8 @@ function nombreTema(id, ej) {
   return `${propio ? "Tema" : id[0] === "E" ? "Temario específico, tema" : "Temario común, tema"} ${numTema(id)}. ${t}`;
 }
 
-function cargarIndice() {
-  return fetch("app/datos/indice.json")
+function cargarIndice(nombre = "indice") {
+  return fetch(`app/datos/${nombre}.json`)
     .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then((d) => {
       indice = d;
