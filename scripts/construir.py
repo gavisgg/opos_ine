@@ -456,7 +456,7 @@ CAB = r"""\documentclass[11pt,a4paper]{article}
 \allowdisplaybreaks\emergencystretch=2em
 \AtBeginDocument{\spanishplainpercent}
 \newcommand{\sen}{\operatorname{sen}}
-\lstset{basicstyle=\ttfamily\small,columns=fullflexible,keepspaces=true,breaklines=true,frame=single,rulecolor=\color{azul!30},backgroundcolor=\color{azul!3},showstringspaces=false,inputencoding=utf8,extendedchars=true,
+\lstset{upquote=true,basicstyle=\ttfamily\small,columns=fullflexible,keepspaces=true,breaklines=true,frame=single,rulecolor=\color{azul!30},backgroundcolor=\color{azul!3},showstringspaces=false,inputencoding=utf8,extendedchars=true,
 literate={á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1 {ñ}{{\~n}}1 {Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1 {Ñ}{{\~N}}1 {¿}{{?`}}1 {¡}{{!`}}1 {ü}{{\"u}}1 {←}{{$\leftarrow$}}1 {→}{{$\to$}}1 {≤}{{$\le$}}1 {≥}{{$\ge$}}1 {≠}{{$\ne$}}1 {×}{{$\times$}}1 {·}{{$\cdot$}}1 {∞}{{$\infty$}}1 {—}{{---}}1 {–}{{--}}1 {º}{{\textordmasculine}}1 {ª}{{\textordfeminine}}1}
 \newtcolorbox{enunciado}{breakable,enhanced,colback=azul!4,colframe=azul!45,boxrule=0.5pt,arc=2pt,left=8pt,right=8pt,top=6pt,bottom=6pt}
 \pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0.3pt}

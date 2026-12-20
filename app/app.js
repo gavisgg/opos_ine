@@ -1,7 +1,10 @@
 "use strict";
 
 /* ------------------------------------------------------------------ datos */
-const CLAVE = "opos-ine-sesion", CLAVE_ANIOS = "opos-ine-anios";
+/* index.html usa los exámenes reales; simulados.html, los ejercicios adicionales. */
+const SIMULADOS = document.body.dataset.banco === "simulados";
+const DATOS = SIMULADOS ? "app/datos/simulados" : "app/datos";
+const CLAVE = SIMULADOS ? "opos-ine-sesion-simulados" : "opos-ine-sesion", CLAVE_ANIOS = "opos-ine-anios";
 
 const app = document.getElementById("app");
 const banco = new Map();          // id de pregunta -> pregunta completa
@@ -60,13 +63,14 @@ function examenAleatorio(ej) {
   return { ids: completo.every(Boolean) ? completo : null, cortos: [...cortos] };
 }
 
-const examenDe = (idPregunta) => idPregunta.split("-").slice(0, 2).join("-");
+/** Fichero de una pregunta: "2026-1-5" -> "2026-1"; "1.C-I-2.7" -> "1.C-I-2". */
+const examenDe = (idPregunta) => idPregunta.replace(/[-.]\d+$/, "");
 
 function cargar(ids) {
   const necesarios = [...new Set(ids.map(examenDe))];
   return Promise.all(necesarios.map((id) => {
     if (!cargados.has(id)) {
-      const p = fetch(`app/datos/${id}.json`)
+      const p = fetch(`${DATOS}/${id}.json`)
         .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
         .then((d) => d.preguntas.forEach((q) => banco.set(q.id, q)));
       p.catch(() => cargados.delete(id));
@@ -99,6 +103,7 @@ function pintar(html) {
 }
 
 function origen(id) {
+  if (SIMULADOS) return `Ejercicio simulado ${numTema(ficha.get(id).temas[0])}, n.º ${ficha.get(id).n}`;
   const [anio, , n] = id.split("-");
   return `Examen de ${anio}, n.º ${n}`;
 }
@@ -122,7 +127,7 @@ function sesionGuardada() {
 const opciones = { ejSim: 1, origen: "anio", anio: {}, elegir: {}, ejPrac: 1, bloque: {}, tema: {}, n: {} };
 
 let filtro = [];                   // años elegidos; vacío = todos
-try { filtro = (JSON.parse(localStorage.getItem(CLAVE_ANIOS)) ?? []).map(Number); } catch { /* sin almacenamiento */ }
+if (!SIMULADOS) try { filtro = (JSON.parse(localStorage.getItem(CLAVE_ANIOS)) ?? []).map(Number); } catch { /* sin almacenamiento */ }
 
 const textoAnios = () => filtro.length ? " de " + enumerar(filtro) : "";
 
@@ -155,9 +160,10 @@ function inicio() {
   const pend = sesionGuardada();
   app.innerHTML = `
   <header class="portada">
-    <nav class="menu" aria-label="Páginas"><a href="index.html" aria-current="page">Ejercicios</a><a href="estadisticas.html">Estadísticas por temas</a></nav>
+    <nav class="menu" aria-label="Páginas"><a href="index.html" ${SIMULADOS ? "" : 'aria-current="page"'}>Exámenes reales</a><a href="simulados.html" ${SIMULADOS ? 'aria-current="page"' : ""}>Ejercicios simulados</a><a href="estadisticas.html">Estadísticas por temas</a></nav>
     <h1>Cuerpo Superior de Estadísticos del Estado</h1>
-    <p>Exámenes del INE resueltos, de ${Math.min(...indice.examenes.map((e) => e.anio))} a ${Math.max(...indice.examenes.map((e) => e.anio))}. Especialidad Estadística-Ciencia de Datos.</p>
+    <p>${SIMULADOS ? `${ficha.size} ejercicios originales con solución, al estilo de los exámenes del INE. Especialidad Estadística-Ciencia de Datos.`
+      : `Exámenes del INE resueltos, de ${Math.min(...indice.examenes.map((e) => e.anio))} a ${Math.max(...indice.examenes.map((e) => e.anio))}. Especialidad Estadística-Ciencia de Datos.`}</p>
   </header>
   <main class="ancho">
     <p id="aviso" class="aviso" role="alert" hidden></p>
@@ -165,21 +171,16 @@ function inicio() {
       <p><strong>Tienes una sesión a medias.</strong> ${pend.titulo}. Quedan ${reloj(pend.total)}.</p>
       <div><button id="continuar" class="principal">Continuar</button> <button id="descartar">Descartar</button></div>
     </section>` : ""}
-    <section id="filtro" class="filtro"></section>
+    ${SIMULADOS ? "" : `<section id="filtro" class="filtro"></section>`}
     <div class="modos">
       <form id="sim" class="modo"></form>
       <form id="prac" class="modo"></form>
     </div>
     <section class="archivo">
-      <h2>Exámenes y soluciones en PDF</h2>
-      <div class="t"><table>
-        <thead><tr><th scope="col">Año</th>${[1, 2, 4].map((e) => `<th scope="col">${EJ[e].nombre}</th>`).join("")}</tr></thead>
-        <tbody>${anios().map((a) => `<tr><th scope="row">${a}</th>${[1, 2, 4].map((e) => celdaPdf(a, e)).join("")}</tr>`).join("")}</tbody>
-      </table></div>
-      <p class="nota">Las soluciones son de elaboración propia, no oficiales. El año es el que usa la web del INE para cada proceso.</p>
+      ${SIMULADOS ? archivoSimulados() : archivoReal()}
     </section>
   </main>`;
-  filtroAnios();
+  if (!SIMULADOS) filtroAnios();
   formSimulacro();
   formPractica();
   if (pend) {
@@ -187,6 +188,23 @@ function inicio() {
     $("#descartar").onclick = () => { S = null; guardar(); inicio(); };
   }
 }
+
+const archivoReal = () => `
+      <h2>Exámenes y soluciones en PDF</h2>
+      <div class="t"><table>
+        <thead><tr><th scope="col">Año</th>${[1, 2, 4].map((e) => `<th scope="col">${EJ[e].nombre}</th>`).join("")}</tr></thead>
+        <tbody>${anios().map((a) => `<tr><th scope="row">${a}</th>${[1, 2, 4].map((e) => celdaPdf(a, e)).join("")}</tr>`).join("")}</tbody>
+      </table></div>
+      <p class="nota">Las soluciones son de elaboración propia, no oficiales. El año es el que usa la web del INE para cada proceso.</p>`;
+
+const archivoSimulados = () => `
+      <h2>Enunciados y soluciones en PDF</h2>
+      <div class="t"><table>
+        <thead><tr><th scope="col">Bloque</th><th scope="col">Ejercicios</th><th scope="col">PDF</th></tr></thead>
+        <tbody>${indice.pdf.map((p) => `<tr><th scope="row">${EJ[p.ejercicio].corto}. ${bloque(p.ejercicio, p.bloque)}</th><td>${p.ejercicios}</td>${p.ejercicios
+          ? `<td><a href="${encodeURI(p.enunciados)}">Enunciados</a> <a href="${encodeURI(p.soluciones)}">Soluciones</a></td>` : `<td class="vacio">En preparación</td>`}</tr>`).join("")}</tbody>
+      </table></div>
+      <p class="nota">Enunciados y soluciones son de elaboración propia. No son preguntas del Tribunal.</p>`;
 
 const anios = () => [...new Set(indice.examenes.map((e) => e.anio))].sort((a, b) => b - a);
 
@@ -200,6 +218,7 @@ function celdaPdf(a, e) {
 function formSimulacro() {
   const f = $("#sim"), o = opciones, ej = o.ejSim, E = EJ[ej];
   const disp = examenesDe(ej), sorteo = examenAleatorio(ej);
+  if (SIMULADOS) { simulacroSimulados(f, ej, sorteo); return; }
   if (!disp.length) {
     f.innerHTML = `<h2>Simulacro</h2>${selectorEjercicio("ejSim", ej)}
       <p class="aviso">No hay ${E.nombre.toLowerCase()} publicado${textoAnios()}. Elige otro ejercicio o añade años.</p>`;
@@ -252,12 +271,37 @@ function formSimulacro() {
   };
 }
 
+/** Simulacro con ejercicios adicionales: siempre al azar, con el formato de examen actual. */
+function simulacroSimulados(f, ej, sorteo) {
+  const E = EJ[ej], cortos = sorteo.cortos;
+  f.innerHTML = `
+    <h2>Simulacro</h2>
+    ${selectorEjercicio("ejSim", ej)}
+    ${sorteo.ids ? `<p class="nota">${cap(E.plur)} al azar, con el reparto por bloques de los exámenes actuales. Cada simulacro es distinto.</p>
+    ${cortos.length ? `<p class="aviso">Todavía faltan ejercicios de ${cortos.length === 1 ? "este bloque" : "estos bloques"}: ${enumerar(cortos)}. Se completará con otros.</p>` : ""}`
+      : `<p class="aviso">Todavía no hay ejercicios suficientes para un simulacro de este ejercicio.</p>`}
+    <dl class="resumen">
+      <div><dt>Duración</dt><dd>${E.total} min</dd></div>
+      <div><dt>Elección</dt><dd>${E.eleccion} min</dd></div>
+      <div><dt>Se resuelven</dt><dd>${E.elegir} de ${E.de}</dd></div>
+    </dl>
+    <button class="principal" ${sorteo.ids ? "" : "disabled"}>Empezar simulacro</button>`;
+  f.onchange = (ev) => { opciones.ejSim = Number(ev.target.value); formSimulacro(); $("#sim [name=ejSim]:checked").focus(); };
+  f.onsubmit = (ev) => {
+    ev.preventDefault();
+    lanzar({
+      modo: "sim", ej, titulo: `Simulacro con ejercicios simulados, ${E.nombre.toLowerCase()}`, ids: examenAleatorio(ej).ids,
+      elegir: E.elegir, fase: "eleccion", sel: [], total: E.total * MIN, limite: E.eleccion * MIN,
+    });
+  };
+}
+
 function formPractica() {
   const f = $("#prac"), o = opciones, ej = o.ejPrac, E = EJ[ej];
   const bloques = Object.keys(indice.bloques[ej]).filter((b) => deBloque(ej, b).length);
   if (!bloques.length) {
     f.innerHTML = `<h2>Práctica por bloques y temas</h2>${selectorEjercicio("ejPrac", ej)}
-      <p class="aviso">No hay ${E.nombre.toLowerCase()} publicado${textoAnios()}. Elige otro ejercicio o añade años.</p>`;
+      <p class="aviso">${SIMULADOS ? "Todavía no hay ejercicios de este tipo." : `No hay ${E.nombre.toLowerCase()} publicado${textoAnios()}. Elige otro ejercicio o añade años.`}</p>`;
     f.oninput = (ev) => { o.ejPrac = Number(ev.target.value); formPractica(); $("#prac [name=ejPrac]:checked").focus(); };
     f.onsubmit = (ev) => ev.preventDefault();
     return;
@@ -519,7 +563,7 @@ addEventListener("pagehide", () => { if (S) guardar(); });
 function aplicarEnlace() {
   const q = new URLSearchParams(location.search), ej = Number(q.get("ej")), tema = q.get("tema");
   if (!EJ[ej] || !temario.has(tema)) return false;
-  filtro = (q.get("anios") ?? "").split(",").map(Number).filter((a) => anios().includes(a));
+  filtro = SIMULADOS ? [] : (q.get("anios") ?? "").split(",").map(Number).filter((a) => anios().includes(a));
   if (filtro.length === anios().length) filtro = [];
   const ids = examenesDe(ej).flatMap((e) => e.preguntas).filter((p) => p.temas.includes(tema));
   const b = (ids.find((p) => p.temas[0] === tema) ?? ids[0])?.bloque;
@@ -528,7 +572,7 @@ function aplicarEnlace() {
   return true;
 }
 
-cargarIndice().then(() => {
+cargarIndice(SIMULADOS ? "simulados" : "indice").then(() => {
   const enlace = aplicarEnlace();
   inicio();
   if (enlace) $("#prac").scrollIntoView({ block: "center" });
