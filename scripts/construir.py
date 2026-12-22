@@ -330,9 +330,19 @@ def t(nodos, ctx):
 _docs = {}
 
 
+PAGINAS_INDICE = re.compile(r"indice-anadido:(\d+)")
+
+
 def pdf_oficial(ctx):
+    """PDF oficial tal como lo publica el INE, sin las páginas de índice que añade indexar_enunciados.py."""
     ruta = EXAM / str(ctx["anio"]) / NOMBRE[ctx["e"]] / "enunciados" / f"{ctx['anio']} - {NOMBRE[ctx['e']]}.pdf"
-    return _docs.setdefault(ruta, pymupdf.open(ruta))
+    if ruta not in _docs:
+        doc = pymupdf.open(ruta)
+        m = PAGINAS_INDICE.search(doc.metadata.get("keywords") or "")
+        if m:
+            doc.delete_pages(0, int(m[1]) - 1)
+        _docs[ruta] = doc
+    return _docs[ruta]
 
 
 def png(pagina, rect, destino, dpi=170):
@@ -467,16 +477,33 @@ literate={á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1 {ñ}{{
 {\large\bfseries @T@}\\[2pt]{\large Soluciones desarrolladas}\end{center}
 {\small\itshape Material de estudio no oficial. Los enunciados son los publicados por el INE; las soluciones son de elaboración propia y no proceden del Tribunal. La normativa citada está actualizada a diciembre de 2026.}
 
+\setcounter{tocdepth}{2}\renewcommand{\contentsname}{Índice}
+\tableofcontents
+\clearpage
+
 """
 
 
 def latex(tex):
-    for _ in range(2 if "fig" not in tex.parts else 1):
+    for _ in range(3 if "fig" not in tex.parts else 1):   # tres pasadas: el índice desplaza las páginas
         r = subprocess.run(["pdflatex", "-interaction=nonstopmode", "-halt-on-error", tex.name], cwd=tex.parent, capture_output=True)
         if r.returncode:
             log = r.stdout.decode("latin1")
             k = log.find("\n!")
             raise SystemExit(f"LaTeX falló en {tex.name}:\n{log[k:k + 1500]}")
+
+
+def indice_pdf(e, preguntas):
+    """Índice impreso del PDF de soluciones: cada bloque una vez, en el orden del temario."""
+    etiqueta = "Cuestión" if e != 1 else "Pregunta"
+    o = ["\\section*{Índice}"]
+    for x, b in BLOQUES[e].items():
+        ps = [p for p in preguntas if p["bloque"] == x]
+        if ps:
+            o.append("\\medskip{\\bfseries\\color{azul}%s}\\par\\nopagebreak" % t_inline(b if x == "X" else f"Bloque {x}: {b}"))
+            o += ["\\noindent\\hangindent=1.5em\\hangafter=1 \\hyperref[q:%d]{%s %d. %s}\\nobreak\\leaders\\hbox to 0.6em{\\hss.\\hss}\\hfill\\nobreak"
+                  "\\hbox to 2em{\\hfill\\pageref{q:%d}}\\par" % (p["n"], etiqueta, p["n"], t_inline(p["titulo"]), p["n"]) for p in ps]
+    return "\n".join(o)
 
 
 def construir(ident, con_pdf):
@@ -499,8 +526,8 @@ def construir(ident, con_pdf):
         if con_pdf:
             etiqueta = "Cuestión" if e != 1 else "Pregunta"
             b = BLOQUES[e][p["bloque"]]
-            tex.append(("\\clearpage" if p["recorte"] and p["n"] > 1 else "\\needspace{12\\baselineskip}") + "\\section*{%s %d. %s}\\addcontentsline{toc}{section}{%s %d. %s}\n{\\small\\color{azul!80!black}%s}\\par\n\\begin{enunciado}\n%s\\end{enunciado}\n\\textbf{\\color{azul}Solución.} %s\n" % (
-                etiqueta, p["n"], t_inline(p["titulo"]), etiqueta, p["n"], t_inline(p["titulo"]), t_inline((b if p["bloque"] == "X" else f"Bloque {p['bloque']}: {b}") + ". " + rotulo(temas[0])), t(enun, ctx), t(sol, ctx)))
+            tex.append(("\\clearpage" if p["recorte"] and p["n"] > 1 else "\\needspace{12\\baselineskip}") + "\\section*{%s %d. %s}\\phantomsection\\addcontentsline{toc}{section}{%s %d. %s}\\label{q:%d}\n{\\small\\color{azul!80!black}%s}\\par\n\\begin{enunciado}\n%s\\end{enunciado}\n\\textbf{\\color{azul}Solución.} %s\n" % (
+                etiqueta, p["n"], t_inline(p["titulo"]), etiqueta, p["n"], t_inline(p["titulo"]), p["n"], t_inline((b if p["bloque"] == "X" else f"Bloque {p['bloque']}: {b}") + ". " + rotulo(temas[0])), t(enun, ctx), t(sol, ctx)))
     esperado = list(range(1, len(preguntas) + 1))
     assert [p["n"] for p in preguntas] == esperado, (ident, [p["n"] for p in preguntas])
     DATOS.mkdir(parents=True, exist_ok=True)
@@ -508,10 +535,22 @@ def construir(ident, con_pdf):
     if con_pdf:
         TMP.mkdir(exist_ok=True)
         f = TMP / f"{ident}.tex"
-        f.write_text(CAB.replace("@T@", titulo.replace("—", "---")) + "\n".join(tex) + "\n\\end{document}\n", encoding="utf8")
+        f.write_text(CAB.replace("@T@", titulo.replace("—", "---")).replace("\\tableofcontents", indice_pdf(e, preguntas))
+                     + "\n".join(tex) + "\n\\end{document}\n", encoding="utf8")
         latex(f)
         destino = EXAM / str(anio) / NOMBRE[e] / "soluciones" / f"{anio} - {NOMBRE[e]} - soluciones.pdf"
-        destino.write_bytes((TMP / f"{ident}.pdf").read_bytes())
+        # marcadores agrupados por bloque, en el mismo orden que el índice impreso
+        doc = pymupdf.open(TMP / f"{ident}.pdf")
+        pagina = {i: pg for (_, _, pg), i in zip(doc.get_toc(), range(1, len(preguntas) + 1))}
+        toc = []
+        for x, b in BLOQUES[e].items():
+            ps = [p for p in preguntas if p["bloque"] == x]
+            if ps:
+                toc.append([1, b if x == "X" else f"Bloque {x}: {b}", pagina[ps[0]["n"]]])
+                toc += [[2, f"{'Cuestión' if e != 1 else 'Pregunta'} {p['n']}. " + re.sub(r"[$\\{}]", "", p["titulo"]), pagina[p["n"]]] for p in ps]
+        doc.set_toc(toc)
+        doc.save(destino, garbage=1, deflate=True)
+        doc.close()
     print(ident, len(preguntas), "preguntas", "+ PDF" if con_pdf else "")
 
 

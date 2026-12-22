@@ -15,6 +15,7 @@ import json
 import re
 import shutil
 import sys
+import time
 import unicodedata
 
 import construir as c
@@ -76,16 +77,20 @@ def pdf(e, b, con_solucion):
     cab = c.CAB.replace("@T@ - Soluciones", nombre).replace("@T@", f"{c.NOMBRE[e].capitalize()} --- Bloque {b}")
     cab = cab.replace("Soluciones desarrolladas", f"{c.BLOQUES[e][b]}\\\\[2pt] Ejercicios adicionales: {tipo.lower()}")
     cab = re.sub(r"Material de estudio no oficial\..*?(?=\})", lambda _: AVISO, cab)
+    # primero un resumen con solo los temas y después el índice detallado por ejercicios
+    cab = cab.replace("\\tableofcontents", "\\makeatletter\\section*{Temas}\\@starttoc{tem}\\makeatother\n"
+                      "\\clearpage\\renewcommand{\\contentsname}{Índice detallado}\\tableofcontents")
     tex = []
     for t in temas(e, b):
         ps = leer(f"{e}.{t}")
         if not ps:
             continue
-        tex.append(("\\clearpage" if tex else "") + "\\section*{%s}\\addcontentsline{toc}{section}{%s}\n" % ((c.t_inline(c.rotulo(t).replace("Temario específico, t", "T")),) * 2))
+        tex.append(("\\clearpage" if tex else "") + "\\section*{%s}\\phantomsection\\addcontentsline{toc}{section}{%s}\\addcontentsline{tem}{section}{%s}\n" % ((c.t_inline(c.rotulo(t).replace("Temario específico, t", "T")),) * 3))
         num = t.split("-", 1)[1].replace("-", ".")
         for p in ps:
             tit = c.t_inline(f"{num}. Ejercicio {p['n']}. {p['titulo']}")
-            s = "\\needspace{9\\baselineskip}\\subsection*{%s}\\addcontentsline{toc}{subsection}{%s}\n\\begin{enunciado}\n%s\\end{enunciado}\n" % (tit, tit, c.t(p["enunciado"], {}))
+            en_indice = c.t_inline(f"Ejercicio {p['n']}. {p['titulo']}")
+            s = "\\needspace{9\\baselineskip}\\subsection*{%s}\\phantomsection\\addcontentsline{toc}{subsection}{%s}\n\\begin{enunciado}\n%s\\end{enunciado}\n" % (tit, en_indice, c.t(p["enunciado"], {}))
             tex.append(s + ("\\textbf{\\color{azul}Solución.} %s\n" % c.t(p["solucion"], {}) if con_solucion else ""))
     if not tex:
         return
@@ -95,7 +100,14 @@ def pdf(e, b, con_solucion):
     c.latex(f)
     destino = SALIDA / carpeta(e, b) / tipo / f"{nombre}.pdf"
     destino.parent.mkdir(parents=True, exist_ok=True)
-    shutil.copyfile(f.with_suffix(".pdf"), destino)
+    for intento in range(20):              # Windows puede retener el fichero un instante
+        try:
+            shutil.copyfile(f.with_suffix(".pdf"), destino)
+            break
+        except PermissionError:
+            time.sleep(0.5)
+    else:
+        raise SystemExit(f"{destino}: no se puede escribir (¿abierto en otro programa?)")
     print("  PDF", nombre)
 
 

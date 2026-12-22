@@ -9,7 +9,7 @@ Aplicación web estática para preparar el ingreso en el Cuerpo Superior de Esta
 - **Estadísticas por temas** (`estadisticas.html`): temas más preguntados por año y ejercicio, prioridades de estudio y preguntas que podrías responder con lo que ya sabes.
 - **Ejercicios simulados** (`simulados.html`): ejercicios originales al estilo de los exámenes, con simulacro y práctica por bloques y temas. Hay 40 por tema del programa, salvo en los bloques de Derecho y de Cuentas nacionales (bloques IV y VI del primer ejercicio y IV del segundo), que tienen 20: 5.720 en total (59 temas del primer ejercicio, 45 del segundo y 53 del cuarto; el bloque VI del segundo, de inglés, no tiene). Los PDF de enunciados y soluciones, por bloque, están en `ejercicios_adicionales/`.
 - **Filtro por años**, uno o varios, que se aplica a los simulacros y a la práctica.
-- **PDF** de los enunciados oficiales y de las soluciones.
+- **PDF** de los enunciados oficiales y de las soluciones. Todos los PDF tienen índice al principio, con enlaces, y marcadores: los de exámenes, por bloques del temario y preguntas; los de ejercicios simulados, por temas y ejercicios.
 
 | Ejercicio | Años disponibles |
 |---|---|
@@ -52,6 +52,14 @@ python scripts/construir.py 2026-1
 ```
 
 Sin argumentos se regenera todo. Con `--sin-pdf` se actualizan solo los datos de la aplicación. Para los PDF hace falta una distribución de LaTeX con `pdflatex`. Si cambias el tema principal de una pregunta, su bloque en `contenido/AAAA-E.md` debe coincidir; el script avisa si no. El formato de los ficheros está descrito al principio de `scripts/construir.py`.
+
+A los enunciados oficiales se les antepone una página de índice (marcada como añadida; el resto del documento no cambia) con:
+
+```
+python scripts/indexar_enunciados.py 2026-1
+```
+
+Se puede repetir sin problema: primero quita el índice anterior. `construir.py` ignora esas páginas al recortar imágenes de los enunciados. Si se vuelve a descargar un enunciado, hay que indexarlo de nuevo.
 
 ## Fuente
 
