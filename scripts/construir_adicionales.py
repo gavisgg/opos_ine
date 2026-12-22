@@ -22,9 +22,14 @@ import construir as c
 ORIGEN = c.CONT / "adicionales"
 DATOS = c.DATOS / "simulados"
 SALIDA = c.RAIZ / "ejercicios_adicionales"
-POR_TEMA = 20
+POR_TEMA = 40
+SIN_AMPLIAR = {(1, "IV"), (1, "VI"), (2, "IV")}  # Cuentas nacionales y Derecho: 20 por tema
 AVISO = "Material de estudio no oficial. Los enunciados y las soluciones son de elaboración propia, al estilo de los exámenes del INE; no proceden del Tribunal."
 BLOQUES = {e: [b for b in c.BLOQUES[e] if b != "X"] for e in (1, 2, 4)}
+
+
+def por_tema(e, b):
+    return 20 if (e, b) in SIN_AMPLIAR else POR_TEMA
 
 
 def carpeta(e, b):
@@ -106,15 +111,16 @@ def indice():
                 ps = json.loads(f.read_text(encoding="utf8"))["preguntas"]
                 ex.append({"id": f"{e}.{t}", "ejercicio": e, "preguntas": [{"id": p["id"], "n": p["n"], "bloque": b, "titulo": p["titulo"], "temas": [t]} for p in ps]})
                 hay += len(ps)
-                if len(ps) != POR_TEMA:
-                    print(f"  aviso: {e}.{t} tiene {len(ps)} ejercicios de {POR_TEMA}")
+                if len(ps) != por_tema(e, b):
+                    print(f"  aviso: {e}.{t} tiene {len(ps)} ejercicios de {por_tema(e, b)}")
             total += hay
             base = f"ejercicios_adicionales/{carpeta(e, b)}"
             nombre = f"{c.NOMBRE[e].capitalize()} - Bloque {b}"
             pdfs.append({"ejercicio": e, "bloque": b, "ejercicios": hay, **({} if not hay else {k.lower(): f"{base}/{k}/{nombre} - {k}.pdf" for k in ("Enunciados", "Soluciones")})})
     (c.DATOS / "simulados.json").write_text(json.dumps({"bloques": c.BLOQUES, "temario": list(c.TEMARIO.values()), "examenes": ex, "pdf": pdfs}, ensure_ascii=False), encoding="utf8")
     esperados = sum(len(temas(e, b)) for e in (1, 2, 4) for b in BLOQUES[e])
-    print(f"{len(ex)} de {esperados} temas, {total} de {esperados * POR_TEMA} ejercicios")
+    previstos = sum(len(temas(e, b)) * por_tema(e, b) for e in (1, 2, 4) for b in BLOQUES[e])
+    print(f"{len(ex)} de {esperados} temas, {total} de {previstos} ejercicios")
 
 
 if __name__ == "__main__":

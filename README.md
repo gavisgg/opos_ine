@@ -7,7 +7,7 @@ Aplicación web estática para preparar el ingreso en el Cuerpo Superior de Esta
 - **Simulacros** del primer, segundo y cuarto ejercicio, con un examen real o con preguntas al azar que respetan el reparto por bloques. Hay fase de elección, cronómetro por pregunta y cronómetro total.
 - **Práctica por bloques y temas** del programa, pregunta a pregunta. Cada pregunta indica su tema.
 - **Estadísticas por temas** (`estadisticas.html`): temas más preguntados por año y ejercicio, prioridades de estudio y preguntas que podrías responder con lo que ya sabes.
-- **Ejercicios simulados** (`simulados.html`): ejercicios originales al estilo de los exámenes, con simulacro y práctica por bloques y temas. Hay 20 por tema del programa: 3.140 en total (59 temas del primer ejercicio, 45 del segundo y 53 del cuarto; el bloque VI del segundo, de inglés, no tiene). Los PDF de enunciados y soluciones, por bloque, están en `ejercicios_adicionales/`.
+- **Ejercicios simulados** (`simulados.html`): ejercicios originales al estilo de los exámenes, con simulacro y práctica por bloques y temas. Hay 40 por tema del programa, salvo en los bloques de Derecho y de Cuentas nacionales (bloques IV y VI del primer ejercicio y IV del segundo), que tienen 20: 5.720 en total (59 temas del primer ejercicio, 45 del segundo y 53 del cuarto; el bloque VI del segundo, de inglés, no tiene). Los PDF de enunciados y soluciones, por bloque, están en `ejercicios_adicionales/`.
 - **Filtro por años**, uno o varios, que se aplica a los simulacros y a la práctica.
 - **PDF** de los enunciados oficiales y de las soluciones.
 
